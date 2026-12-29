@@ -106,7 +106,7 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -115,15 +115,18 @@
             theme: {
                 extend: {
                     colors: {
-                        paper: '#F6F4EF',
-                        stone: '#EAE5DB',
-                        ink: '#0B0E13',
-                        surgical: '#102D38',
+                        paper: '#F6F4EE',
+                        ivory: '#FCFBF7',
+                        stone: '#EAE4D8',
+                        ink: '#0A0D12',
+                        obsidian: '#0F141C',
+                        surgical: '#0E2C36',
                         bronze: {
-                            300: '#D8BC8C',
-                            400: '#C49F64',
-                            500: '#B2894C',
-                            600: '#8E6B36'
+                            200: '#EAD8B7',
+                            300: '#DCC08E',
+                            400: '#C59F5F',
+                            500: '#AC8344',
+                            600: '#89652E'
                         }
                     },
                     fontFamily: {
@@ -140,24 +143,151 @@
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
+        :root {
+            --gold-gradient: linear-gradient(135deg, #EAD8B7 0%, #C59F5F 48%, #89652E 100%);
+            --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
         body {
-            background-color: #F6F4EF;
-            color: #0B0E13;
+            background-color: #F6F4EE;
+            color: #0A0D12;
             font-family: 'Vazirmatn', system-ui, sans-serif;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(197, 159, 95, 0.08) 0%, transparent 42%),
+                radial-gradient(circle at 88% 22%, rgba(14, 44, 54, 0.05) 0%, transparent 40%);
         }
         html[dir="ltr"] body {
             font-family: 'Inter', 'Vazirmatn', system-ui, sans-serif;
         }
 
-        /* Architectural Hairlines */
-        .hairline-all { border: 1px solid rgba(11, 14, 19, 0.12); }
-        .hairline-t { border-top: 1px solid rgba(11, 14, 19, 0.12); }
-        .hairline-b { border-bottom: 1px solid rgba(11, 14, 19, 0.12); }
-        .dark-hairline-all { border: 1px solid rgba(246, 244, 239, 0.14); }
-        .dark-hairline-t { border-top: 1px solid rgba(246, 244, 239, 0.14); }
-        .dark-hairline-b { border-bottom: 1px solid rgba(246, 244, 239, 0.14); }
+        /* Luxury Hairlines & Academic Frames */
+        .hairline-all { border: 1px solid rgba(10, 13, 18, 0.12); }
+        .hairline-t { border-top: 1px solid rgba(10, 13, 18, 0.12); }
+        .hairline-b { border-bottom: 1px solid rgba(10, 13, 18, 0.12); }
+        .dark-hairline-all { border: 1px solid rgba(220, 192, 142, 0.18); }
+        .dark-hairline-t { border-top: 1px solid rgba(220, 192, 142, 0.16); }
+        .dark-hairline-b { border-bottom: 1px solid rgba(220, 192, 142, 0.16); }
+
+        .luxury-card {
+            background: linear-gradient(180deg, #FCFBF7 0%, #F6F4EE 100%);
+            border: 1px solid rgba(172, 131, 68, 0.24);
+            box-shadow: 0 18px 45px -20px rgba(10, 13, 18, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+            transition: transform 0.45s var(--ease-luxury), box-shadow 0.45s var(--ease-luxury), border-color 0.35s ease;
+        }
+        .luxury-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(172, 131, 68, 0.58);
+            box-shadow: 0 26px 55px -18px rgba(10, 13, 18, 0.18), 0 0 0 1px rgba(197, 159, 95, 0.18);
+        }
+
+        /* Ornamental Corner Brackets (Oxford / Zurich Monograph Aesthetic) */
+        .academic-frame {
+            position: relative;
+            border: 1px solid rgba(172, 131, 68, 0.35);
+            background: linear-gradient(145deg, rgba(252, 251, 247, 0.9), rgba(234, 228, 216, 0.45));
+            box-shadow: 0 30px 70px -25px rgba(10, 13, 18, 0.22);
+        }
+        .academic-frame::before,
+        .academic-frame::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            border-color: #AC8344;
+            pointer-events: none;
+            z-index: 20;
+        }
+        .academic-frame::before {
+            top: -1px;
+            inset-inline-start: -1px;
+            border-top: 2px solid #AC8344;
+            border-inline-start: 2px solid #AC8344;
+        }
+        .academic-frame::after {
+            bottom: -1px;
+            inset-inline-end: -1px;
+            border-bottom: 2px solid #AC8344;
+            border-inline-end: 2px solid #AC8344;
+        }
+
+        /* Gold Shimmer Primary Button */
+        .btn-luxury {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0E2C36 0%, #0A0D12 100%);
+            border: 1px solid rgba(197, 159, 95, 0.45);
+            box-shadow: 0 12px 28px -10px rgba(10, 13, 18, 0.45);
+            transition: transform 0.35s var(--ease-luxury), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+        .btn-luxury::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            inset-inline-start: -120%;
+            width: 70%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(234, 216, 183, 0.28), transparent);
+            transform: skewX(-22deg);
+            transition: inset-inline-start 0.75s var(--ease-luxury);
+        }
+        .btn-luxury:hover {
+            transform: translateY(-2px);
+            border-color: #DCC08E;
+            box-shadow: 0 18px 34px -10px rgba(14, 44, 54, 0.55);
+        }
+        .btn-luxury:hover::after {
+            inset-inline-start: 140%;
+        }
+
+        /* Luxury Dark Vault Spotlight Cards */
+        .vault-bg {
+            background-color: #0A0D12;
+            background-image:
+                radial-gradient(ellipse at 18% 0%, rgba(197, 159, 95, 0.14) 0%, transparent 50%),
+                radial-gradient(ellipse at 85% 100%, rgba(14, 44, 54, 0.35) 0%, transparent 52%);
+        }
+        .vault-card {
+            position: relative;
+            background: linear-gradient(160deg, rgba(252, 251, 247, 0.045) 0%, rgba(252, 251, 247, 0.015) 100%);
+            border: 1px solid rgba(220, 192, 142, 0.18);
+            overflow: hidden;
+            transition: transform 0.45s var(--ease-luxury), border-color 0.35s ease, box-shadow 0.45s ease;
+        }
+        .vault-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(220, 192, 142, 0.16), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+        }
+        .vault-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(220, 192, 142, 0.62);
+            box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.65);
+        }
+        .vault-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Gold Ornamental Divider */
+        .gold-rule {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .gold-rule::after {
+            content: '';
+            width: 36px;
+            height: 1px;
+            background: linear-gradient(90deg, #C59F5F, transparent);
+        }
+        html[dir="rtl"] .gold-rule::after {
+            background: linear-gradient(270deg, #C59F5F, transparent);
+        }
 
         /* Scroll Progress Hairline */
         #scroll-progress {
@@ -165,7 +295,7 @@
             top: 0;
             inset-inline-start: 0;
             height: 2.5px;
-            background: linear-gradient(90deg, #102D38, #B2894C);
+            background: linear-gradient(90deg, #0E2C36, #C59F5F, #EAD8B7);
             width: 0%;
             z-index: 100;
             transition: width 0.1s linear;
@@ -173,20 +303,20 @@
 
         /* Academic Header Transitions */
         #site-header {
-            transition: box-shadow 0.25s ease, background-color 0.25s ease;
+            transition: box-shadow 0.3s ease, background-color 0.3s ease;
         }
         #site-header.header-scrolled {
-            background-color: rgba(246, 244, 239, 0.96);
-            box-shadow: 0 8px 30px rgba(11, 14, 19, 0.06);
+            background-color: rgba(252, 251, 247, 0.94);
+            box-shadow: 0 12px 35px -12px rgba(10, 13, 18, 0.12);
         }
 
         .nav-academic-link {
             position: relative;
             padding-bottom: 4px;
-            transition: color 0.2s ease;
+            transition: color 0.25s ease;
         }
         .nav-academic-link:hover {
-            color: #0B0E13;
+            color: #0A0D12;
         }
         .nav-academic-link::after {
             content: '';
@@ -195,8 +325,8 @@
             bottom: 0;
             width: 0;
             height: 1.5px;
-            background-color: #B2894C;
-            transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            background: linear-gradient(90deg, #AC8344, #DCC08E);
+            transition: width 0.35s var(--ease-luxury);
         }
         .nav-academic-link:hover::after {
             width: 100%;
@@ -213,7 +343,7 @@
             width: 0;
             height: 1px;
             background-color: currentColor;
-            transition: width 0.28s ease;
+            transition: width 0.3s ease;
         }
         .editorial-link:hover::after {
             width: 100%;
@@ -221,37 +351,36 @@
 
         /* Specialty Tabs */
         .spec-tab {
-            transition: all 0.25s ease;
+            transition: all 0.35s var(--ease-luxury);
         }
         .spec-tab:hover:not(.active) {
-            border-color: rgba(11, 14, 19, 0.35);
-            background-color: rgba(234, 229, 219, 0.45);
+            border-color: rgba(172, 131, 68, 0.55);
+            background-color: #FCFBF7;
+            transform: translateX(-4px);
+        }
+        html[dir="ltr"] .spec-tab:hover:not(.active) {
+            transform: translateX(4px);
         }
         .spec-tab.active {
-            background-color: #0B0E13;
-            color: #F6F4EF;
-            border-color: #0B0E13;
+            background: linear-gradient(135deg, #0E2C36 0%, #0A0D12 100%);
+            color: #F6F4EE;
+            border-color: #AC8344;
+            box-shadow: 0 16px 35px -16px rgba(10, 13, 18, 0.45);
         }
-        .spec-tab.active .spec-num {
-            color: #D8BC8C;
-        }
-        .spec-tab.active .spec-sub {
-            color: rgba(246, 244, 239, 0.65);
-        }
+        .spec-tab.active .spec-num { color: #DCC08E; }
+        .spec-tab.active .spec-sub { color: rgba(246, 244, 238, 0.65); }
 
         /* Language Switcher Pills */
         .lang-btn {
-            transition: all 0.2s ease;
-            opacity: 0.68;
+            transition: all 0.25s ease;
+            opacity: 0.7;
         }
-        .lang-btn:hover {
-            opacity: 1;
-        }
+        .lang-btn:hover { opacity: 1; }
         .lang-btn.active-lang {
             opacity: 1;
-            background-color: rgba(196, 159, 100, 0.22);
-            color: #D8BC8C;
-            border-color: rgba(196, 159, 100, 0.55);
+            background-color: rgba(197, 159, 95, 0.22);
+            color: #EAD8B7;
+            border-color: rgba(220, 192, 142, 0.6);
         }
 
         /* Protected View-Only Certificate Stage */
@@ -261,26 +390,144 @@
             -webkit-touch-callout: none;
         }
         @media print {
-            #cert-modal {
-                display: none !important;
-            }
+            #cert-modal { display: none !important; }
         }
 
-        /* Scroll Reveal */
-        .reveal {
+        /* ==================== DISTINCT SECTION ENTRANCE ANIMATIONS ==================== */
+        /* 1. Hero Orchestrated Load */
+        .hero-enter {
             opacity: 0;
-            transform: translateY(18px);
-            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateY(24px);
+            animation: heroFadeUp 0.9s var(--ease-luxury) forwards;
         }
-        .reveal.visible {
+        .hero-delay-1 { animation-delay: 0.08s; }
+        .hero-delay-2 { animation-delay: 0.20s; }
+        .hero-delay-3 { animation-delay: 0.34s; }
+        .hero-delay-4 { animation-delay: 0.48s; }
+        @keyframes heroFadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-portrait-enter {
+            opacity: 0;
+            clip-path: inset(0 0 14% 0);
+            transform: scale(1.04);
+            animation: heroCurtain 1.15s var(--ease-luxury) 0.18s forwards;
+        }
+        @keyframes heroCurtain {
+            to { opacity: 1; clip-path: inset(0 0 0 0); transform: scale(1); }
+        }
+
+        /* 2. Staggered Rise (Credential Strip & Insights) */
+        .anim-rise {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s var(--ease-luxury), transform 0.8s var(--ease-luxury);
+            transition-delay: var(--d, 0ms);
+        }
+        .anim-rise.in-view {
             opacity: 1;
             transform: translateY(0);
         }
 
-        /* Scroll Offset for Sticky Header */
-        section[id] {
-            scroll-margin-top: 96px;
+        /* 3. Split Directional Glide (Specialty Dossier) */
+        .anim-slide-start {
+            opacity: 0;
+            transform: translateX(38px);
+            transition: opacity 0.85s var(--ease-luxury), transform 0.85s var(--ease-luxury);
+            transition-delay: var(--d, 0ms);
         }
+        html[dir="ltr"] .anim-slide-start { transform: translateX(-38px); }
+        .anim-slide-start.in-view { opacity: 1; transform: translateX(0); }
+
+        .anim-slide-end {
+            opacity: 0;
+            transform: translateX(-38px);
+            transition: opacity 0.85s var(--ease-luxury), transform 0.85s var(--ease-luxury);
+            transition-delay: var(--d, 120ms);
+        }
+        html[dir="ltr"] .anim-slide-end { transform: translateX(38px); }
+        .anim-slide-end.in-view { opacity: 1; transform: translateX(0); }
+
+        /* 4. Editorial Blur-to-Sharp & Curtain Unmask (Biography) */
+        .anim-blur {
+            opacity: 0;
+            filter: blur(8px);
+            transform: translateY(16px);
+            transition: opacity 0.9s var(--ease-luxury), filter 0.9s var(--ease-luxury), transform 0.9s var(--ease-luxury);
+            transition-delay: var(--d, 0ms);
+        }
+        .anim-blur.in-view {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0);
+        }
+
+        .anim-curtain {
+            opacity: 0;
+            clip-path: inset(0 0 18% 0);
+            transform: translateY(20px);
+            transition: opacity 0.95s var(--ease-luxury), clip-path 1s var(--ease-luxury), transform 0.95s var(--ease-luxury);
+            transition-delay: var(--d, 0ms);
+        }
+        .anim-curtain.in-view {
+            opacity: 1;
+            clip-path: inset(0 0 0 0);
+            transform: translateY(0);
+        }
+
+        /* 5. 3D Luxury Tilt-Up (Dark Certificates Vault) */
+        .anim-3d {
+            opacity: 0;
+            transform: perspective(900px) rotateX(12deg) translateY(32px) scale(0.97);
+            transform-origin: center bottom;
+            transition: opacity 0.85s var(--ease-luxury), transform 0.9s var(--ease-luxury);
+            transition-delay: var(--d, 0ms);
+        }
+        .anim-3d.in-view {
+            opacity: 1;
+            transform: perspective(900px) rotateX(0deg) translateY(0) scale(1);
+        }
+
+        /* 6. Paired Scale Zoom (Hospitals & Appointments) */
+        .anim-zoom {
+            opacity: 0;
+            transform: scale(0.94) translateY(24px);
+            transition: opacity 0.85s var(--ease-luxury), transform 0.85s var(--ease-luxury);
+            transition-delay: var(--d, 0ms);
+        }
+        .anim-zoom.in-view {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        /* 7. Congress Timeline Row Cascade */
+        .anim-row {
+            opacity: 0;
+            transform: translateY(18px) scale(0.99);
+            transition: opacity 0.7s var(--ease-luxury), transform 0.7s var(--ease-luxury);
+            transition-delay: var(--d, 0ms);
+        }
+        .anim-row.in-view {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Respect Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            .hero-enter, .hero-portrait-enter, .anim-rise, .anim-slide-start, .anim-slide-end,
+            .anim-blur, .anim-curtain, .anim-3d, .anim-zoom, .anim-row {
+                opacity: 1 !important;
+                transform: none !important;
+                filter: none !important;
+                clip-path: none !important;
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+        /* Scroll Offset for Sticky Header */
+        section[id] { scroll-margin-top: 96px; }
     </style>
 </head>
 <body id="top" class="selection:bg-surgical selection:text-paper">
@@ -288,42 +535,42 @@
     <!-- Scroll Progress Hairline -->
     <div id="scroll-progress" aria-hidden="true"></div>
 
-    <!-- ==================== 1. ACADEMIC EDITORIAL HEADER ==================== -->
-    <div class="bg-ink text-paper/80 text-[11px] border-b border-paper/10">
-        <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 min-h-[38px] py-1.5 flex flex-wrap items-center justify-between gap-3">
+    <!-- ==================== 1. LUXURY ACADEMIC HEADER ==================== -->
+    <div class="bg-ink text-paper/80 text-[11px] border-b border-bronze-400/20">
+        <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 min-h-[40px] py-1.5 flex flex-wrap items-center justify-between gap-3">
             <div class="hidden md:flex items-center gap-4">
                 <span class="inline-flex items-center gap-1.5">
-                    <i data-lucide="map-pin" class="w-3 h-3 text-bronze-400"></i>
+                    <i data-lucide="map-pin" class="w-3 h-3 text-bronze-300"></i>
                     <span data-i18n="top_location">تهران • بیمارستان حضرت رسول اکرم (ص) و حضرت علی‌اصغر (ع)</span>
                 </span>
-                <span class="text-paper/25">|</span>
-                <span class="font-en tracking-[0.14em] uppercase text-[10px] text-paper/60">Young ELS • CEORL-HNS • ERS • ARS</span>
+                <span class="text-bronze-400/35">◆</span>
+                <span class="font-en tracking-[0.16em] uppercase text-[10px] text-bronze-200/75">Young ELS • CEORL-HNS • ERS • ARS</span>
             </div>
 
             <div class="flex items-center justify-between md:justify-end w-full md:w-auto gap-4">
-                <a href="tel:02164354" class="hidden sm:inline-flex items-center gap-1.5 hover:text-bronze-300 transition-colors">
-                    <i data-lucide="phone" class="w-3 h-3 text-bronze-400"></i>
+                <a href="tel:02164354" class="hidden sm:inline-flex items-center gap-1.5 hover:text-bronze-200 transition-colors">
+                    <i data-lucide="phone" class="w-3 h-3 text-bronze-300"></i>
                     <span data-i18n="top_phone_label">نوبت تلفنی رسول اکرم:</span>
                     <span class="font-en font-semibold text-paper" dir="ltr">021-64354</span>
                     <span class="text-bronze-300" data-i18n="top_code">(کد ۴۷۱)</span>
                 </a>
-                <span class="hidden sm:inline text-paper/25">|</span>
+                <span class="hidden sm:inline text-bronze-400/30">|</span>
 
                 <!-- 4-Language Switcher with Flags -->
                 <div class="flex items-center gap-1.5 mx-auto sm:mx-0" role="group" aria-label="انتخاب زبان">
-                    <button type="button" onclick="setLanguage('fa')" data-lang="fa" class="lang-btn active-lang inline-flex items-center gap-1 px-2 py-0.5 border border-paper/15 text-[11px] font-medium">
+                    <button type="button" onclick="setLanguage('fa')" data-lang="fa" class="lang-btn active-lang inline-flex items-center gap-1 px-2 py-0.5 border border-bronze-400/20 text-[11px] font-medium">
                         <span aria-hidden="true">🇮🇷</span>
                         <span>فارسی</span>
                     </button>
-                    <button type="button" onclick="setLanguage('en')" data-lang="en" class="lang-btn inline-flex items-center gap-1 px-2 py-0.5 border border-paper/15 text-[11px] font-en font-medium">
+                    <button type="button" onclick="setLanguage('en')" data-lang="en" class="lang-btn inline-flex items-center gap-1 px-2 py-0.5 border border-bronze-400/20 text-[11px] font-en font-medium">
                         <span aria-hidden="true">🇬🇧</span>
                         <span>EN</span>
                     </button>
-                    <button type="button" onclick="setLanguage('ar')" data-lang="ar" class="lang-btn inline-flex items-center gap-1 px-2 py-0.5 border border-paper/15 text-[11px] font-medium">
+                    <button type="button" onclick="setLanguage('ar')" data-lang="ar" class="lang-btn inline-flex items-center gap-1 px-2 py-0.5 border border-bronze-400/20 text-[11px] font-medium">
                         <span aria-hidden="true">🇸🇦</span>
                         <span>العربية</span>
                     </button>
-                    <button type="button" onclick="setLanguage('es')" data-lang="es" class="lang-btn inline-flex items-center gap-1 px-2 py-0.5 border border-paper/15 text-[11px] font-en font-medium">
+                    <button type="button" onclick="setLanguage('es')" data-lang="es" class="lang-btn inline-flex items-center gap-1 px-2 py-0.5 border border-bronze-400/20 text-[11px] font-en font-medium">
                         <span aria-hidden="true">🇪🇸</span>
                         <span>ES</span>
                     </button>
@@ -332,33 +579,33 @@
         </div>
     </div>
 
-    <header id="site-header" class="sticky top-0 z-50 bg-paper/90 backdrop-blur-md hairline-b">
+    <header id="site-header" class="sticky top-0 z-50 bg-ivory/88 backdrop-blur-md border-b border-bronze-500/20">
         <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-            <div class="flex items-center justify-between h-[72px] sm:h-[80px] gap-6">
+            <div class="flex items-center justify-between h-[74px] sm:h-[82px] gap-6">
 
                 <!-- Brand Identity -->
                 <a href="#top" class="inline-flex items-center gap-3.5 group shrink-0">
-                    <div class="w-10 h-10 shrink-0 p-1.5 hairline-all bg-paper group-hover:border-bronze-500 transition-colors">
+                    <div class="w-11 h-11 shrink-0 p-1.5 border border-bronze-500/40 bg-ivory group-hover:border-bronze-500 shadow-sm transition-all">
                         <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="لوگوی دکتر میلاد شمشادی">
-                            <path d="M22 102V18L50 44L78 18V102" stroke="#0B0E13" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter"/>
-                            <path d="M38 56L50 62L62 56L60 76L50 82L40 76L38 56Z" fill="#102D38"/>
-                            <line x1="50" y1="65" x2="50" y2="76" stroke="#F6F4EF" stroke-width="2.4" stroke-linecap="round"/>
-                            <path d="M41 88C46 90.5 54 90.5 59 88" stroke="#102D38" stroke-width="2.6" stroke-linecap="round"/>
-                            <path d="M41 94.5C46 97 54 97 59 94.5" stroke="#102D38" stroke-width="2.6" stroke-linecap="round"/>
-                            <path d="M41 101C46 103.5 54 103.5 59 101" stroke="#102D38" stroke-width="2.6" stroke-linecap="round"/>
-                            <path d="M95 36C95 24 85 18 76 22C68 25 65 36 72 46L93 70C101 79 98 92 86 93C79 94 74 97 73 103" stroke="#102D38" stroke-width="4.5" stroke-linecap="round"/>
-                            <path d="M89 36C89 30 83 27 78 30" stroke="#102D38" stroke-width="2.6" stroke-linecap="round"/>
-                            <path d="M84 85C87 83 90 83 92 84" stroke="#102D38" stroke-width="2.4" stroke-linecap="round"/>
+                            <path d="M22 102V18L50 44L78 18V102" stroke="#0A0D12" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter"/>
+                            <path d="M38 56L50 62L62 56L60 76L50 82L40 76L38 56Z" fill="#0E2C36"/>
+                            <line x1="50" y1="65" x2="50" y2="76" stroke="#EAD8B7" stroke-width="2.4" stroke-linecap="round"/>
+                            <path d="M41 88C46 90.5 54 90.5 59 88" stroke="#0E2C36" stroke-width="2.6" stroke-linecap="round"/>
+                            <path d="M41 94.5C46 97 54 97 59 94.5" stroke="#0E2C36" stroke-width="2.6" stroke-linecap="round"/>
+                            <path d="M41 101C46 103.5 54 103.5 59 101" stroke="#0E2C36" stroke-width="2.6" stroke-linecap="round"/>
+                            <path d="M95 36C95 24 85 18 76 22C68 25 65 36 72 46L93 70C101 79 98 92 86 93C79 94 74 97 73 103" stroke="#AC8344" stroke-width="4.5" stroke-linecap="round"/>
+                            <path d="M89 36C89 30 83 27 78 30" stroke="#AC8344" stroke-width="2.6" stroke-linecap="round"/>
+                            <path d="M84 85C87 83 90 83 92 84" stroke="#AC8344" stroke-width="2.4" stroke-linecap="round"/>
                         </svg>
                     </div>
-                    <div class="leading-tight border-s border-ink/15 ps-3.5">
+                    <div class="leading-tight border-s border-bronze-500/25 ps-3.5">
                         <span class="block font-extrabold text-[15px] sm:text-[16px] tracking-tight text-ink" data-i18n="brand_name">دکتر میلاد شمشادی</span>
-                        <span class="block text-[11px] text-ink/55 mt-0.5" data-i18n="brand_sub">جراح گوش، حلق و بینی و حنجره</span>
+                        <span class="block text-[11px] text-bronze-600 font-medium mt-0.5" data-i18n="brand_sub">جراح گوش، حلق و بینی و حنجره</span>
                     </div>
                 </a>
 
                 <!-- Center: Airy Academic Navigation -->
-                <nav class="hidden lg:flex items-center gap-7 text-[13px] font-medium text-ink/70" aria-label="منوی اصلی">
+                <nav class="hidden lg:flex items-center gap-7 text-[13px] font-medium text-ink/75" aria-label="منوی اصلی">
                     <a href="#specialties" class="nav-academic-link" data-i18n="nav_specialties">تخصص‌ها</a>
                     <a href="#philosophy" class="nav-academic-link" data-i18n="nav_about">درباره پزشک</a>
                     <a href="#certificates" class="nav-academic-link" data-i18n="nav_certs">گواهینامه‌ها</a>
@@ -369,11 +616,11 @@
 
                 <!-- Action CTA -->
                 <div class="flex items-center gap-3 shrink-0">
-                    <a href="#appointments" class="hidden sm:inline-flex items-center gap-2.5 bg-ink hover:bg-surgical text-paper text-xs font-semibold px-5 py-3 transition-colors">
+                    <a href="#appointments" class="hidden sm:inline-flex items-center gap-2.5 btn-luxury text-paper text-xs font-semibold px-5 py-3">
                         <span data-i18n="nav_cta">دریافت نوبت ویزیت</span>
                         <i data-lucide="arrow-up-left" class="w-3.5 h-3.5 text-bronze-300"></i>
                     </a>
-                    <button id="mobile-menu-btn" type="button" aria-label="منو" class="lg:hidden p-2.5 hairline-all bg-paper text-ink hover:bg-ink hover:text-paper transition-colors">
+                    <button id="mobile-menu-btn" type="button" aria-label="منو" class="lg:hidden p-2.5 border border-bronze-500/35 bg-ivory text-ink hover:bg-ink hover:text-paper transition-colors">
                         <i data-lucide="menu" class="w-4 h-4"></i>
                     </button>
                 </div>
@@ -381,127 +628,134 @@
         </div>
 
         <!-- Mobile Menu Drawer -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-paper hairline-t px-6 py-5 shadow-xl">
-            <nav class="flex flex-col divide-y divide-ink/10 text-sm font-medium">
+        <div id="mobile-menu" class="hidden lg:hidden bg-ivory border-t border-bronze-500/20 px-6 py-5 shadow-2xl">
+            <nav class="flex flex-col divide-y divide-bronze-500/15 text-sm font-medium">
                 <a href="#specialties" class="mobile-link py-3.5 flex items-center justify-between">
                     <span data-i18n="nav_specialties">تخصص‌ها</span>
-                    <span class="font-en text-[10px] text-ink/40">01</span>
+                    <span class="font-serif italic text-xs text-bronze-600">I</span>
                 </a>
                 <a href="#philosophy" class="mobile-link py-3.5 flex items-center justify-between">
                     <span data-i18n="nav_about">درباره پزشک</span>
-                    <span class="font-en text-[10px] text-ink/40">02</span>
+                    <span class="font-serif italic text-xs text-bronze-600">II</span>
                 </a>
                 <a href="#certificates" class="mobile-link py-3.5 flex items-center justify-between">
                     <span data-i18n="nav_certs">گواهینامه‌ها</span>
-                    <span class="font-en text-[10px] text-ink/40">03</span>
+                    <span class="font-serif italic text-xs text-bronze-600">III</span>
                 </a>
                 <a href="#academic" class="mobile-link py-3.5 flex items-center justify-between">
                     <span data-i18n="nav_congress">کنگره‌ها</span>
-                    <span class="font-en text-[10px] text-ink/40">04</span>
+                    <span class="font-serif italic text-xs text-bronze-600">IV</span>
                 </a>
                 <a href="#appointments" class="mobile-link py-3.5 flex items-center justify-between">
                     <span data-i18n="nav_appointments">مراکز درمانی و نوبت‌دهی</span>
-                    <span class="font-en text-[10px] text-ink/40">05</span>
+                    <span class="font-serif italic text-xs text-bronze-600">V</span>
                 </a>
                 <a href="#insights" class="mobile-link py-3.5 flex items-center justify-between">
                     <span data-i18n="nav_insights">یادداشت‌های علمی</span>
-                    <span class="font-en text-[10px] text-ink/40">06</span>
+                    <span class="font-serif italic text-xs text-bronze-600">VI</span>
                 </a>
                 <a href="#faq" class="mobile-link py-3.5 flex items-center justify-between">
                     <span data-i18n="nav_faq">راهنمای بیمار</span>
-                    <span class="font-en text-[10px] text-ink/40">07</span>
+                    <span class="font-serif italic text-xs text-bronze-600">VII</span>
                 </a>
                 <div class="pt-4">
-                    <a href="#appointments" class="mobile-link block text-center bg-ink text-paper font-bold py-3.5" data-i18n="nav_cta">دریافت نوبت ویزیت</a>
+                    <a href="#appointments" class="mobile-link block text-center btn-luxury text-paper font-bold py-3.5" data-i18n="nav_cta">دریافت نوبت ویزیت</a>
                 </div>
             </nav>
         </div>
     </header>
 
-    <!-- ==================== 2. BESPOKE EDITORIAL HERO ==================== -->
-    <section class="relative pt-10 pb-16 lg:pt-16 lg:pb-24 hairline-b overflow-hidden">
-        <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+    <!-- ==================== 2. LUXURY ACADEMIC HERO ==================== -->
+    <section class="relative pt-10 pb-16 lg:pt-16 lg:pb-24 border-b border-bronze-500/20 overflow-hidden">
+        <!-- Subtle Background Academic Seal Watermark -->
+        <div class="pointer-events-none select-none absolute -top-20 -end-20 w-[460px] h-[460px] rounded-full border border-bronze-400/15 opacity-60 hidden lg:block" aria-hidden="true"></div>
+        <div class="pointer-events-none select-none absolute -top-12 -end-12 w-[390px] h-[390px] rounded-full border border-dashed border-bronze-400/15 opacity-50 hidden lg:block" aria-hidden="true"></div>
+
+        <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
 
                 <!-- Typography & Monogram -->
                 <div class="lg:col-span-7 space-y-7">
 
-                    <!-- Custom Monogram Directly Above Name -->
-                    <div class="flex items-center gap-4">
-                        <div class="w-16 h-16 p-2 hairline-all bg-paper shrink-0">
-                            <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                <path d="M22 102V18L50 44L78 18V102" stroke="#0B0E13" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter"/>
-                                <path d="M38 56L50 62L62 56L60 76L50 82L40 76L38 56Z" fill="#102D38"/>
-                                <line x1="50" y1="65" x2="50" y2="76" stroke="#F6F4EF" stroke-width="2.4" stroke-linecap="round"/>
-                                <path d="M41 88C46 90.5 54 90.5 59 88" stroke="#102D38" stroke-width="2.6" stroke-linecap="round"/>
-                                <path d="M41 94.5C46 97 54 97 59 94.5" stroke="#102D38" stroke-width="2.6" stroke-linecap="round"/>
-                                <path d="M41 101C46 103.5 54 103.5 59 101" stroke="#102D38" stroke-width="2.6" stroke-linecap="round"/>
-                                <path d="M95 36C95 24 85 18 76 22C68 25 65 36 72 46L93 70C101 79 98 92 86 93C79 94 74 97 73 103" stroke="#102D38" stroke-width="4.5" stroke-linecap="round"/>
-                                <path d="M89 36C89 30 83 27 78 30" stroke="#102D38" stroke-width="2.6" stroke-linecap="round"/>
-                                <path d="M84 85C87 83 90 83 92 84" stroke="#102D38" stroke-width="2.4" stroke-linecap="round"/>
+                    <!-- Custom Monogram Seal Directly Above Name -->
+                    <div class="flex items-center gap-4 hero-enter hero-delay-1">
+                        <div class="w-[68px] h-[68px] p-2 border border-bronze-500/45 bg-ivory shadow-md shrink-0 relative">
+                            <span class="absolute inset-1 border border-bronze-400/25 pointer-events-none"></span>
+                            <svg viewBox="0 0 120 120" class="w-full h-full relative" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M22 102V18L50 44L78 18V102" stroke="#0A0D12" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter"/>
+                                <path d="M38 56L50 62L62 56L60 76L50 82L40 76L38 56Z" fill="#0E2C36"/>
+                                <line x1="50" y1="65" x2="50" y2="76" stroke="#EAD8B7" stroke-width="2.4" stroke-linecap="round"/>
+                                <path d="M41 88C46 90.5 54 90.5 59 88" stroke="#0E2C36" stroke-width="2.6" stroke-linecap="round"/>
+                                <path d="M41 94.5C46 97 54 97 59 94.5" stroke="#0E2C36" stroke-width="2.6" stroke-linecap="round"/>
+                                <path d="M41 101C46 103.5 54 103.5 59 101" stroke="#0E2C36" stroke-width="2.6" stroke-linecap="round"/>
+                                <path d="M95 36C95 24 85 18 76 22C68 25 65 36 72 46L93 70C101 79 98 92 86 93C79 94 74 97 73 103" stroke="#AC8344" stroke-width="4.5" stroke-linecap="round"/>
+                                <path d="M89 36C89 30 83 27 78 30" stroke="#AC8344" stroke-width="2.6" stroke-linecap="round"/>
+                                <path d="M84 85C87 83 90 83 92 84" stroke="#AC8344" stroke-width="2.4" stroke-linecap="round"/>
                             </svg>
                         </div>
                         <div class="space-y-1">
-                            <span class="font-en text-[11px] uppercase tracking-[0.26em] text-bronze-600 font-semibold block">DR. MILAD SHEMSHADI, MD</span>
-                            <span class="font-en text-[10px] uppercase tracking-[0.18em] text-ink/50 block">FACULTY MEMBER (IUMS) • ENT &amp; LARYNGOLOGY</span>
+                            <span class="font-en text-[11px] uppercase tracking-[0.28em] text-bronze-600 font-bold block gold-rule">DR. MILAD SHEMSHADI, MD</span>
+                            <span class="font-serif italic text-base text-surgical/80 block">Faculty Member (IUMS) • Laryngology &amp; Head and Neck Surgery</span>
                         </div>
                     </div>
 
-                    <div class="space-y-3">
-                        <h1 class="text-4xl sm:text-6xl lg:text-[64px] font-black text-ink leading-[1.12] tracking-tight" data-i18n="hero_name">
+                    <div class="space-y-3.5 hero-enter hero-delay-2">
+                        <h1 class="text-4xl sm:text-6xl lg:text-[66px] font-black text-ink leading-[1.12] tracking-tight" data-i18n="hero_name">
                             دکتر میلاد شمشادی
                         </h1>
                         <p class="text-lg sm:text-2xl font-bold text-surgical leading-snug" data-i18n="hero_title">
                             متخصص و جراح گوش، حلق و بینی و سر و گردن
                         </p>
-                        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1">
-                            <span class="inline-flex items-center gap-2 text-sm sm:text-base font-bold text-bronze-600">
-                                <span class="w-5 h-[2px] bg-bronze-500"></span>
+                        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1.5">
+                            <span class="inline-flex items-center gap-2 text-sm sm:text-base font-bold text-bronze-600 bg-bronze-200/35 border border-bronze-400/35 px-3.5 py-1">
+                                <i data-lucide="award" class="w-4 h-4 text-bronze-600"></i>
                                 <span data-i18n="hero_board">رتبه برتر بورد تخصصی کشور</span>
                             </span>
-                            <span class="text-ink/25 hidden sm:inline">•</span>
-                            <span class="text-sm sm:text-base font-bold text-ink/85" data-i18n="hero_faculty">عضو هیئت علمی دانشگاه علوم پزشکی ایران</span>
+                            <span class="text-sm sm:text-base font-bold text-ink/90 inline-flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rotate-45 bg-bronze-500"></span>
+                                <span data-i18n="hero_faculty">عضو هیئت علمی دانشگاه علوم پزشکی ایران</span>
+                            </span>
                         </div>
                     </div>
 
-                    <p class="text-ink/75 text-base sm:text-lg leading-9 max-w-2xl" data-i18n="hero_desc">
+                    <p class="text-ink/75 text-base sm:text-lg leading-9 max-w-2xl hero-enter hero-delay-3" data-i18n="hero_desc">
                         تشخیص دقیق و جراحی‌های پیشرفته گوش، حلق و بینی در تهران؛ با تمرکز ویژه بر اختلالات حنجره، صدا و بلع، جراحی‌های اندوسکوپیک سینوس و جراحی‌های زیبایی و عملکردی بینی.
                     </p>
 
                     <!-- Action Row -->
-                    <div class="flex flex-wrap items-center gap-3.5 pt-2">
-                        <a href="#appointments" class="inline-flex items-center gap-3 bg-ink hover:bg-surgical text-paper text-sm font-bold px-7 py-4 transition-colors">
+                    <div class="flex flex-wrap items-center gap-4 pt-1 hero-enter hero-delay-3">
+                        <a href="#appointments" class="inline-flex items-center gap-3 btn-luxury text-paper text-sm font-bold px-8 py-4">
                             <span data-i18n="hero_cta1">دریافت نوبت ویزیت</span>
                             <i data-lucide="arrow-up-left" class="w-4 h-4 text-bronze-300"></i>
                         </a>
-                        <a href="#certificates" class="inline-flex items-center gap-2.5 hairline-all hover:bg-ink hover:text-paper text-ink text-sm font-semibold px-6 py-4 transition-colors">
-                            <i data-lucide="award" class="w-4 h-4 text-bronze-600"></i>
+                        <a href="#certificates" class="inline-flex items-center gap-2.5 border border-bronze-500/40 bg-ivory/80 hover:bg-ink hover:text-paper hover:border-ink text-ink text-sm font-semibold px-6 py-4 transition-all duration-300">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-bronze-600"></i>
                             <span data-i18n="hero_cta2">گواهینامه‌ها و عضویت‌ها</span>
                         </a>
                     </div>
 
                     <!-- Interactive Acoustic Vocal-Wave Strip (Laryngology Signature) -->
-                    <div class="pt-6 hairline-t">
-                        <div class="flex items-center justify-between text-[11px] text-ink/50 mb-2">
+                    <div class="pt-6 border-t border-bronze-500/20 hero-enter hero-delay-4">
+                        <div class="flex items-center justify-between text-[11px] text-ink/55 mb-2">
                             <span class="inline-flex items-center gap-2">
-                                <span class="w-1.5 h-1.5 rounded-full bg-surgical animate-pulse"></span>
+                                <span class="w-2 h-2 rounded-full bg-bronze-500 animate-pulse"></span>
                                 <span data-i18n="wave_label">تمرکز کلینیکی ویژه: سلامت حنجره و آکوستیک صدا</span>
                             </span>
-                            <span class="font-en tracking-[0.2em] uppercase text-[10px]">VOCAL ACOUSTIC SIGNATURE</span>
+                            <span class="font-en tracking-[0.22em] uppercase text-[10px] text-bronze-600 font-semibold">VOCAL ACOUSTIC SIGNATURE</span>
                         </div>
                         <canvas id="voice-wave" class="w-full h-14 cursor-crosshair block" aria-hidden="true"></canvas>
                     </div>
                 </div>
 
-                <!-- Architectural Portrait Frame -->
-                <div class="lg:col-span-5">
-                    <div class="relative p-3 sm:p-4 hairline-all bg-stone/40">
-                        <div class="relative aspect-[4/5] w-full overflow-hidden bg-ink/5">
+                <!-- Luxury Ornamental Portrait Frame -->
+                <div class="lg:col-span-5 hero-portrait-enter">
+                    <div class="academic-frame p-3.5 sm:p-5">
+                        <div class="relative aspect-[4/5] w-full overflow-hidden bg-ink/5 border border-bronze-400/25">
                             <img
                                 id="hero-portrait"
                                 src="portrait.png"
                                 alt="دکتر میلاد شمشادی - متخصص و جراح گوش، حلق و بینی و حنجره"
-                                class="w-full h-full object-cover object-top"
+                                class="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-[1.02]"
                                 onerror="this.style.display='none'; document.getElementById('portrait-fallback').classList.remove('hidden');"
                             >
                             <div id="portrait-fallback" class="hidden absolute inset-0 bg-ink text-paper flex flex-col items-center justify-center p-8 text-center">
@@ -509,13 +763,13 @@
                                 <span class="text-xs text-paper/65 leading-7">برای نمایش تصویر پرتره، فایل عکس خود را با نام <code class="font-en text-bronze-300">portrait.png</code> در کنار فایل <code class="font-en text-bronze-300">index.html</code> قرار دهید.</span>
                             </div>
 
-                            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-ink/85 via-ink/40 to-transparent p-5 pt-14 text-paper">
+                            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-ink/90 via-ink/45 to-transparent p-5 pt-16 text-paper">
                                 <div class="flex items-end justify-between gap-4">
                                     <div>
-                                        <span class="block text-xs text-bronze-300 font-medium" data-i18n="portrait_caption">بیمارستان حضرت رسول اکرم (ص) و علی‌اصغر (ع)</span>
-                                        <span class="block font-en text-[11px] tracking-[0.16em] uppercase text-paper/75 mt-1">TEHRAN • IRAN UNIVERSITY OF MEDICAL SCIENCES</span>
+                                        <span class="block text-xs text-bronze-200 font-semibold" data-i18n="portrait_caption">بیمارستان حضرت رسول اکرم (ص) و علی‌اصغر (ع)</span>
+                                        <span class="block font-en text-[10px] tracking-[0.18em] uppercase text-paper/75 mt-1">TEHRAN • IRAN UNIVERSITY OF MEDICAL SCIENCES</span>
                                     </div>
-                                    <span class="font-en text-xs font-semibold px-2.5 py-1 bg-paper/10 backdrop-blur-sm dark-hairline-all shrink-0">ENT</span>
+                                    <span class="font-serif italic text-sm font-semibold px-3 py-1 bg-ink/60 text-bronze-200 backdrop-blur-md border border-bronze-400/45 shrink-0">MD • ENT</span>
                                 </div>
                             </div>
                         </div>
@@ -526,42 +780,42 @@
         </div>
     </section>
 
-    <!-- ==================== 3. CREDENTIAL STRIP ==================== -->
-    <section class="bg-stone/50 hairline-b">
+    <!-- ==================== 3. CREDENTIAL STRIP (STAGGERED RISE) ==================== -->
+    <section class="bg-ivory/85 border-b border-bronze-500/20">
         <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-            <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x lg:divide-x-reverse divide-ink/10">
-                <div class="py-6 lg:px-6 first:lg:ps-0">
-                    <span class="font-en text-[10px] tracking-[0.2em] uppercase text-bronze-600 font-semibold block">ACADEMIC FACULTY</span>
-                    <span class="block text-base sm:text-lg font-extrabold text-ink mt-1" data-i18n="cred1_title">هیئت علمی علوم پزشکی ایران</span>
-                    <span class="block text-xs text-ink/55 mt-0.5" data-i18n="cred1_sub">رتبه برتر بورد تخصصی (دوره ۷۳)</span>
+            <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x lg:divide-x-reverse divide-bronze-500/15">
+                <div class="py-7 lg:px-6 first:lg:ps-0 anim-rise" style="--d: 0ms;">
+                    <span class="font-en text-[10px] tracking-[0.22em] uppercase text-bronze-600 font-bold block">I • ACADEMIC FACULTY</span>
+                    <span class="block text-base sm:text-lg font-extrabold text-ink mt-1.5" data-i18n="cred1_title">هیئت علمی علوم پزشکی ایران</span>
+                    <span class="block text-xs text-ink/60 mt-1" data-i18n="cred1_sub">رتبه برتر بورد تخصصی (دوره ۷۳)</span>
                 </div>
-                <div class="py-6 lg:px-6">
-                    <span class="font-en text-[10px] tracking-[0.2em] uppercase text-bronze-600 font-semibold block">LARYNGOLOGY</span>
-                    <span class="block text-base sm:text-lg font-extrabold text-ink mt-1" data-i18n="cred2_title">عضو Young ELS و CEORL</span>
-                    <span class="block text-xs text-ink/55 mt-0.5" data-i18n="cred2_sub">انجمن لارنگولوژی جوان و ENT اروپا</span>
+                <div class="py-7 lg:px-6 anim-rise" style="--d: 110ms;">
+                    <span class="font-en text-[10px] tracking-[0.22em] uppercase text-bronze-600 font-bold block">II • LARYNGOLOGY</span>
+                    <span class="block text-base sm:text-lg font-extrabold text-ink mt-1.5" data-i18n="cred2_title">عضو Young ELS و CEORL</span>
+                    <span class="block text-xs text-ink/60 mt-1" data-i18n="cred2_sub">انجمن لارنگولوژی جوان و ENT اروپا</span>
                 </div>
-                <div class="py-6 lg:px-6">
-                    <span class="font-en text-[10px] tracking-[0.2em] uppercase text-bronze-600 font-semibold block">RHINOLOGY</span>
-                    <span class="block text-base sm:text-lg font-extrabold text-ink mt-1" data-i18n="cred3_title">عضو رسمی ERS و ARS</span>
-                    <span class="block text-xs text-ink/55 mt-0.5" data-i18n="cred3_sub">انجمن‌های راینولوژی اروپا و آمریکا</span>
+                <div class="py-7 lg:px-6 anim-rise" style="--d: 220ms;">
+                    <span class="font-en text-[10px] tracking-[0.22em] uppercase text-bronze-600 font-bold block">III • RHINOLOGY</span>
+                    <span class="block text-base sm:text-lg font-extrabold text-ink mt-1.5" data-i18n="cred3_title">عضو رسمی ERS و ARS</span>
+                    <span class="block text-xs text-ink/60 mt-1" data-i18n="cred3_sub">انجمن‌های راینولوژی اروپا و آمریکا</span>
                 </div>
-                <div class="py-6 lg:px-6 last:lg:pe-0">
-                    <span class="font-en text-[10px] tracking-[0.2em] uppercase text-bronze-600 font-semibold block">GLOBAL IMPACT</span>
-                    <span class="block text-base sm:text-lg font-extrabold text-ink mt-1" data-i18n="cred4_title">سخنران بین‌المللی EROC</span>
-                    <span class="block text-xs text-ink/55 mt-0.5" data-i18n="cred4_sub">ارائه سخنرانی و پوستر در دبی، بوداپست و ورشو</span>
+                <div class="py-7 lg:px-6 last:lg:pe-0 anim-rise" style="--d: 330ms;">
+                    <span class="font-en text-[10px] tracking-[0.22em] uppercase text-bronze-600 font-bold block">IV • GLOBAL IMPACT</span>
+                    <span class="block text-base sm:text-lg font-extrabold text-ink mt-1.5" data-i18n="cred4_title">سخنران بین‌المللی EROC</span>
+                    <span class="block text-xs text-ink/60 mt-1" data-i18n="cred4_sub">ارائه سخنرانی و پوستر در دبی، بوداپست و ورشو</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ==================== 4. INTERACTIVE SPECIALTY DOSSIER ==================== -->
-    <section id="specialties" class="py-20 lg:py-28 hairline-b">
+    <!-- ==================== 4. INTERACTIVE SPECIALTY DOSSIER (SPLIT GLIDE) ==================== -->
+    <section id="specialties" class="py-20 lg:py-28 border-b border-bronze-500/20">
         <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-12 hairline-b reveal">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-12 border-b border-bronze-500/20 anim-blur">
                 <div class="lg:col-span-5">
-                    <span class="font-en text-xs uppercase tracking-[0.24em] text-bronze-600 font-semibold">01 / Clinical Dossier</span>
-                    <h2 class="text-3xl sm:text-5xl font-black text-ink mt-2" data-i18n="spec_heading">حوزه‌های تخصصی و جراحی</h2>
+                    <span class="font-en text-xs uppercase tracking-[0.24em] text-bronze-600 font-bold gold-rule">I / Clinical Dossier</span>
+                    <h2 class="text-3xl sm:text-5xl font-black text-ink mt-2.5" data-i18n="spec_heading">حوزه‌های تخصصی و جراحی</h2>
                 </div>
                 <div class="lg:col-span-7 flex items-end">
                     <p class="text-ink/70 text-sm sm:text-base leading-8 max-w-2xl" data-i18n="spec_desc">
@@ -570,14 +824,14 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-12 reveal">
-                <!-- Tabs List -->
-                <div class="lg:col-span-5 flex flex-col gap-3">
-                    <button type="button" data-spec="larynx" class="spec-tab active text-start p-5 sm:p-6 hairline-all bg-paper flex items-start justify-between gap-4">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-12">
+                <!-- Tabs List: Glide from Start -->
+                <div class="lg:col-span-5 flex flex-col gap-3.5 anim-slide-start" style="--d: 40ms;">
+                    <button type="button" data-spec="larynx" class="spec-tab active text-start p-5 sm:p-6 border border-bronze-500/25 bg-ivory flex items-start justify-between gap-4">
                         <div>
                             <div class="flex items-center gap-2.5">
-                                <span class="spec-num font-en text-xs font-semibold text-bronze-600">01</span>
-                                <span class="text-[10px] font-bold px-2 py-0.5 bg-bronze-400/20 text-bronze-400" data-i18n="spec_primary_badge">تمرکز ویژه</span>
+                                <span class="spec-num font-serif italic text-sm font-semibold text-bronze-600">01</span>
+                                <span class="text-[10px] font-bold px-2.5 py-0.5 bg-bronze-400/20 text-bronze-300 border border-bronze-400/30" data-i18n="spec_primary_badge">تمرکز ویژه</span>
                             </div>
                             <h3 class="text-lg font-extrabold mt-2" data-i18n="spec_tab1">اختلالات حنجره، صدا و بلع</h3>
                             <span class="spec-sub block text-xs text-ink/55 mt-1 font-en">Laryngology, Voice &amp; Swallowing</span>
@@ -585,27 +839,27 @@
                         <i data-lucide="arrow-up-left" class="w-4 h-4 shrink-0 mt-1"></i>
                     </button>
 
-                    <button type="button" data-spec="rhinology" class="spec-tab text-start p-5 sm:p-6 hairline-all bg-paper flex items-start justify-between gap-4">
+                    <button type="button" data-spec="rhinology" class="spec-tab text-start p-5 sm:p-6 border border-bronze-500/25 bg-ivory flex items-start justify-between gap-4">
                         <div>
-                            <span class="spec-num font-en text-xs font-semibold text-bronze-600">02</span>
+                            <span class="spec-num font-serif italic text-sm font-semibold text-bronze-600">02</span>
                             <h3 class="text-lg font-extrabold mt-2" data-i18n="spec_tab2">جراحی‌های بینی و سینوس (راینولوژی)</h3>
                             <span class="spec-sub block text-xs text-ink/55 mt-1 font-en">Endoscopic Sinus Surgery (FESS)</span>
                         </div>
                         <i data-lucide="arrow-up-left" class="w-4 h-4 shrink-0 mt-1"></i>
                     </button>
 
-                    <button type="button" data-spec="aesthetic" class="spec-tab text-start p-5 sm:p-6 hairline-all bg-paper flex items-start justify-between gap-4">
+                    <button type="button" data-spec="aesthetic" class="spec-tab text-start p-5 sm:p-6 border border-bronze-500/25 bg-ivory flex items-start justify-between gap-4">
                         <div>
-                            <span class="spec-num font-en text-xs font-semibold text-bronze-600">03</span>
+                            <span class="spec-num font-serif italic text-sm font-semibold text-bronze-600">03</span>
                             <h3 class="text-lg font-extrabold mt-2" data-i18n="spec_tab3">جراحی‌های زیبایی و اصلاحی صورت و بینی</h3>
                             <span class="spec-sub block text-xs text-ink/55 mt-1 font-en">Functional &amp; Aesthetic Facial Surgery</span>
                         </div>
                         <i data-lucide="arrow-up-left" class="w-4 h-4 shrink-0 mt-1"></i>
                     </button>
 
-                    <button type="button" data-spec="otology" class="spec-tab text-start p-5 sm:p-6 hairline-all bg-paper flex items-start justify-between gap-4">
+                    <button type="button" data-spec="otology" class="spec-tab text-start p-5 sm:p-6 border border-bronze-500/25 bg-ivory flex items-start justify-between gap-4">
                         <div>
-                            <span class="spec-num font-en text-xs font-semibold text-bronze-600">04</span>
+                            <span class="spec-num font-serif italic text-sm font-semibold text-bronze-600">04</span>
                             <h3 class="text-lg font-extrabold mt-2" data-i18n="spec_tab4">بیماری‌های گوش، سر و گردن و اطفال</h3>
                             <span class="spec-sub block text-xs text-ink/55 mt-1 font-en">Otology, Head &amp; Neck, Pediatric ENT</span>
                         </div>
@@ -613,9 +867,9 @@
                     </button>
                 </div>
 
-                <!-- Active Detail Panel -->
-                <div class="lg:col-span-7">
-                    <div id="specialty-panel" class="h-full bg-paper hairline-all p-7 sm:p-10 flex flex-col justify-between transition-opacity duration-200">
+                <!-- Active Detail Panel: Glide from End -->
+                <div class="lg:col-span-7 anim-slide-end" style="--d: 140ms;">
+                    <div id="specialty-panel" class="h-full academic-frame p-7 sm:p-11 flex flex-col justify-between transition-opacity duration-200">
                         <!-- Dynamically Populated -->
                     </div>
                 </div>
@@ -623,42 +877,42 @@
         </div>
     </section>
 
-    <!-- ==================== 5. NARRATIVE BIOGRAPHY & ACADEMIC JOURNEY ==================== -->
-    <section id="philosophy" class="py-20 lg:py-28 bg-stone/35 hairline-b">
+    <!-- ==================== 5. NARRATIVE BIOGRAPHY (CURTAIN & BLUR REVEAL) ==================== -->
+    <section id="philosophy" class="py-20 lg:py-28 bg-stone/40 border-b border-bronze-500/20">
         <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start reveal">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
 
-                <!-- Side Header & Quote -->
-                <div class="lg:col-span-4 space-y-5">
-                    <span class="font-en text-xs uppercase tracking-[0.24em] text-bronze-600 font-semibold">02 / Academic Biography</span>
+                <!-- Side Header & Quote: Blur-to-Sharp -->
+                <div class="lg:col-span-4 space-y-5 anim-blur">
+                    <span class="font-en text-xs uppercase tracking-[0.24em] text-bronze-600 font-bold gold-rule">II / Academic Biography</span>
                     <div>
                         <h2 class="text-3xl sm:text-4xl font-black text-ink leading-tight" data-i18n="bio_heading">دکتر میلاد شمشادی</h2>
-                        <p class="text-sm sm:text-base font-bold text-bronze-600 mt-2" data-i18n="bio_sub">متخصص و جراح گوش، حلق و بینی و سر و گردن • عضو هیئت علمی دانشگاه علوم پزشکی ایران</p>
+                        <p class="text-sm sm:text-base font-bold text-bronze-600 mt-2 leading-7" data-i18n="bio_sub">متخصص و جراح گوش، حلق و بینی و سر و گردن • عضو هیئت علمی دانشگاه علوم پزشکی ایران</p>
                     </div>
-                    <p class="font-serif italic text-xl text-surgical/85 pt-2 leading-relaxed">
+                    <blockquote class="font-serif italic text-2xl text-surgical/90 pt-3 pb-2 border-s-2 border-bronze-400 ps-4 leading-relaxed">
                         “Precision in diagnosis, restraint in surgery, clarity for the patient.”
-                    </p>
+                    </blockquote>
 
                     <!-- Compact Career Milestones -->
-                    <div class="pt-4 space-y-3 hairline-t text-xs">
-                        <div class="flex items-center justify-between gap-3 py-1.5">
-                            <span class="font-bold text-surgical shrink-0" data-i18n="ms1_year">۱۳۹۳</span>
-                            <span class="text-ink/75 text-end" data-i18n="ms1_text">ورود به پزشکی عمومی دانشگاه علوم پزشکی ایران (رتبه ۱۳۴ منطقه ۲)</span>
+                    <div class="pt-4 space-y-3 border-t border-bronze-500/20 text-xs">
+                        <div class="flex items-center justify-between gap-3 py-2">
+                            <span class="font-extrabold text-bronze-600 bg-ivory border border-bronze-400/35 px-2.5 py-0.5 shrink-0" data-i18n="ms1_year">۱۳۹۳</span>
+                            <span class="text-ink/80 text-end leading-6" data-i18n="ms1_text">ورود به پزشکی عمومی دانشگاه علوم پزشکی ایران (رتبه ۱۳۴ منطقه ۲)</span>
                         </div>
-                        <div class="flex items-center justify-between gap-3 py-1.5 hairline-t">
-                            <span class="font-bold text-surgical shrink-0" data-i18n="ms2_year">۱۴۰۱</span>
-                            <span class="text-ink/75 text-end" data-i18n="ms2_text">پذیرش با رتبه برتر در تخصص ENT بیمارستان حضرت رسول اکرم (ص)</span>
+                        <div class="flex items-center justify-between gap-3 py-2 border-t border-bronze-500/15">
+                            <span class="font-extrabold text-bronze-600 bg-ivory border border-bronze-400/35 px-2.5 py-0.5 shrink-0" data-i18n="ms2_year">۱۴۰۱</span>
+                            <span class="text-ink/80 text-end leading-6" data-i18n="ms2_text">پذیرش با رتبه برتر در تخصص ENT بیمارستان حضرت رسول اکرم (ص)</span>
                         </div>
-                        <div class="flex items-center justify-between gap-3 py-1.5 hairline-t">
-                            <span class="font-bold text-surgical shrink-0" data-i18n="ms3_year">۱۴۰۵</span>
-                            <span class="text-ink/75 text-end" data-i18n="ms3_text">کسب رتبه برتر بورد تخصصی کشور و عضویت هیئت علمی دانشگاه ایران</span>
+                        <div class="flex items-center justify-between gap-3 py-2 border-t border-bronze-500/15">
+                            <span class="font-extrabold text-paper bg-surgical border border-bronze-400/50 px-2.5 py-0.5 shrink-0" data-i18n="ms3_year">۱۴۰۵</span>
+                            <span class="text-ink/90 font-semibold text-end leading-6" data-i18n="ms3_text">کسب رتبه برتر بورد تخصصی کشور و عضویت هیئت علمی دانشگاه ایران</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Rich Narrative Bio -->
+                <!-- Rich Narrative Bio: Editorial Curtain Reveal -->
                 <div class="lg:col-span-8 space-y-6">
-                    <div class="bg-paper hairline-all p-7 sm:p-10 space-y-5 text-ink/85 text-base sm:text-[17px] leading-9">
+                    <div class="academic-frame p-7 sm:p-11 space-y-5 text-ink/85 text-base sm:text-[17px] leading-9 anim-curtain" style="--d: 80ms;">
                         <p data-i18n="bio_p1">
                             ورودی سال ۱۳۹۳ با کسب رتبه ۱۳۴ منطقه دو در رشته پزشکی عمومی دانشگاه علوم پزشکی ایران بودم و پس از اتمام دوره پزشکی عمومی، در سال ۱۴۰۱ با کسب رتبه برتر آزمون دستیاری وارد دوره تخصصی گوش، حلق و بینی و جراحی سر و گردن در دانشگاه علوم پزشکی ایران، بیمارستان حضرت رسول اکرم (ص) (قطب گوش، حلق و بینی کشور) شدم.
                         </p>
@@ -671,18 +925,18 @@
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div class="p-5 bg-paper hairline-all">
-                            <span class="font-en text-xs font-semibold text-bronze-600">01</span>
+                        <div class="p-6 luxury-card anim-rise" style="--d: 120ms;">
+                            <span class="font-serif italic text-lg font-semibold text-bronze-600">I.</span>
                             <h3 class="font-bold text-ink mt-1.5 text-sm" data-i18n="phil1_title">تشخیص مبتنی بر تصویربرداری دقیق</h3>
                             <p class="text-xs text-ink/65 leading-6 mt-2" data-i18n="phil1_desc">بهره‌گیری از اندوسکوپی و استروبوسکوپی پیش از هر تصمیم درمانی.</p>
                         </div>
-                        <div class="p-5 bg-paper hairline-all">
-                            <span class="font-en text-xs font-semibold text-bronze-600">02</span>
+                        <div class="p-6 luxury-card anim-rise" style="--d: 220ms;">
+                            <span class="font-serif italic text-lg font-semibold text-bronze-600">II.</span>
                             <h3 class="font-bold text-ink mt-1.5 text-sm" data-i18n="phil2_title">اولویت با درمان‌های محافظه‌کارانه</h3>
                             <p class="text-xs text-ink/65 leading-6 mt-2" data-i18n="phil2_desc">پرهیز از جراحی‌های غیرضروری و انتخاب جراحی تنها با اندیکاسیون روشن.</p>
                         </div>
-                        <div class="p-5 bg-paper hairline-all">
-                            <span class="font-en text-xs font-semibold text-bronze-600">03</span>
+                        <div class="p-6 luxury-card anim-rise" style="--d: 320ms;">
+                            <span class="font-serif italic text-lg font-semibold text-bronze-600">III.</span>
                             <h3 class="font-bold text-ink mt-1.5 text-sm" data-i18n="phil3_title">همگام با پروتکل‌های جهانی</h3>
                             <p class="text-xs text-ink/65 leading-6 mt-2" data-i18n="phil3_desc">ارتباط مستمر با انجمن‌های علمی اروپا و آمریکا و کنگره‌های بین‌المللی.</p>
                         </div>
@@ -692,120 +946,120 @@
         </div>
     </section>
 
-    <!-- ==================== 6. DARK CERTIFICATES VAULT (VIEW-ONLY) ==================== -->
-    <section id="certificates" class="py-20 lg:py-28 bg-ink text-paper dark-hairline-b">
+    <!-- ==================== 6. DARK LUXURY CERTIFICATES VAULT (3D TILT-UP + SPOTLIGHT) ==================== -->
+    <section id="certificates" class="py-20 lg:py-28 vault-bg text-paper dark-hairline-b">
         <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-12 dark-hairline-b reveal">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-12 dark-hairline-b anim-blur">
                 <div class="lg:col-span-5">
-                    <span class="font-en text-xs uppercase tracking-[0.24em] text-bronze-400 font-semibold">03 / Verified Credentials</span>
-                    <h2 class="text-3xl sm:text-5xl font-black text-paper mt-2" data-i18n="certs_heading">انجمن‌ها و گواهینامه‌های بین‌المللی</h2>
+                    <span class="font-en text-xs uppercase tracking-[0.26em] text-bronze-300 font-semibold gold-rule">III / Verified Credentials</span>
+                    <h2 class="text-3xl sm:text-5xl font-black text-paper mt-2.5" data-i18n="certs_heading">انجمن‌ها و گواهینامه‌های بین‌المللی</h2>
                 </div>
                 <div class="lg:col-span-7 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                    <p class="text-paper/65 text-sm sm:text-base leading-8 max-w-xl" data-i18n="certs_desc">
+                    <p class="text-paper/70 text-sm sm:text-base leading-8 max-w-xl" data-i18n="certs_desc">
                         با کلیک بر روی هر مدرک، نمای رسمی و محافظت‌شده‌ی آن (صرفاً جهت مشاهده، بدون امکان دانلود) نمایش داده می‌شود.
                     </p>
-                    <span class="inline-flex items-center gap-1.5 text-[11px] text-bronze-300 dark-hairline-all px-3 py-1.5 shrink-0 self-start sm:self-end">
-                        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                    <span class="inline-flex items-center gap-1.5 text-[11px] text-bronze-200 border border-bronze-400/35 bg-bronze-400/10 px-3.5 py-1.5 shrink-0 self-start sm:self-end">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-bronze-300"></i>
                         <span data-i18n="certs_badge">نمای محافظت‌شده View-Only</span>
                     </span>
                 </div>
             </div>
 
-            <!-- Certificates Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-12 reveal">
+            <!-- Certificates Grid: 3D Staggered Perspective Reveal -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
 
                 <!-- 1. Young ELS -->
-                <button type="button" onclick="openCertModal('els')" class="text-start p-7 bg-paper/[0.03] hover:bg-paper/[0.07] dark-hairline-all hover:border-bronze-400/60 transition-all group flex flex-col justify-between min-h-[210px]">
-                    <div class="flex items-start justify-between gap-3">
-                        <span class="font-en text-[11px] tracking-[0.18em] uppercase text-bronze-400 font-semibold">EUROPE • LARYNGOLOGY</span>
-                        <i data-lucide="eye" class="w-4 h-4 text-paper/40 group-hover:text-bronze-300 transition-colors"></i>
+                <button type="button" onclick="openCertModal('els')" class="vault-card anim-3d text-start p-7 group flex flex-col justify-between min-h-[220px]" style="--d: 0ms;">
+                    <div class="flex items-start justify-between gap-3 relative z-10">
+                        <span class="font-en text-[11px] tracking-[0.18em] uppercase text-bronze-300 font-semibold">EUROPE • LARYNGOLOGY</span>
+                        <i data-lucide="eye" class="w-4 h-4 text-paper/40 group-hover:text-bronze-200 transition-colors"></i>
                     </div>
-                    <div class="my-5">
-                        <h3 class="text-xl font-bold text-paper" data-i18n="cert1_title">انجمن لارنگولوژی جوان اروپا</h3>
-                        <p class="font-en text-xs text-paper/55 mt-1">Young European Laryngological Society (Young ELS)</p>
+                    <div class="my-5 relative z-10">
+                        <h3 class="text-xl font-bold text-paper group-hover:text-bronze-200 transition-colors" data-i18n="cert1_title">انجمن لارنگولوژی جوان اروپا</h3>
+                        <p class="font-en text-xs text-paper/55 mt-1.5">Young European Laryngological Society (Young ELS)</p>
                     </div>
-                    <div class="pt-4 dark-hairline-t flex items-center justify-between text-xs text-paper/60">
+                    <div class="pt-4 dark-hairline-t flex items-center justify-between text-xs text-paper/65 relative z-10">
                         <span data-i18n="cert1_sub">عضویت رسمی تخصصی حنجره</span>
                         <span class="text-bronze-300 font-semibold group-hover:underline" data-i18n="cert_view">مشاهده مدرک</span>
                     </div>
                 </button>
 
                 <!-- 2. CEORL-HNS -->
-                <button type="button" onclick="openCertModal('ceorl')" class="text-start p-7 bg-paper/[0.03] hover:bg-paper/[0.07] dark-hairline-all hover:border-bronze-400/60 transition-all group flex flex-col justify-between min-h-[210px]">
-                    <div class="flex items-start justify-between gap-3">
-                        <span class="font-en text-[11px] tracking-[0.18em] uppercase text-bronze-400 font-semibold">EUROPE • ENT CONFEDERATION</span>
-                        <i data-lucide="eye" class="w-4 h-4 text-paper/40 group-hover:text-bronze-300 transition-colors"></i>
+                <button type="button" onclick="openCertModal('ceorl')" class="vault-card anim-3d text-start p-7 group flex flex-col justify-between min-h-[220px]" style="--d: 90ms;">
+                    <div class="flex items-start justify-between gap-3 relative z-10">
+                        <span class="font-en text-[11px] tracking-[0.18em] uppercase text-bronze-300 font-semibold">EUROPE • ENT CONFEDERATION</span>
+                        <i data-lucide="eye" class="w-4 h-4 text-paper/40 group-hover:text-bronze-200 transition-colors"></i>
                     </div>
-                    <div class="my-5">
-                        <h3 class="text-xl font-bold text-paper" data-i18n="cert2_title">کنفدراسیون گوش و حلق و بینی اروپا</h3>
-                        <p class="font-en text-xs text-paper/55 mt-1">CEORL-HNS • Head &amp; Neck Surgery</p>
+                    <div class="my-5 relative z-10">
+                        <h3 class="text-xl font-bold text-paper group-hover:text-bronze-200 transition-colors" data-i18n="cert2_title">کنفدراسیون گوش و حلق و بینی اروپا</h3>
+                        <p class="font-en text-xs text-paper/55 mt-1.5">CEORL-HNS • Head &amp; Neck Surgery</p>
                     </div>
-                    <div class="pt-4 dark-hairline-t flex items-center justify-between text-xs text-paper/60">
+                    <div class="pt-4 dark-hairline-t flex items-center justify-between text-xs text-paper/65 relative z-10">
                         <span data-i18n="cert2_sub">عضویت بین‌المللی</span>
                         <span class="text-bronze-300 font-semibold group-hover:underline" data-i18n="cert_view">مشاهده مدرک</span>
                     </div>
                 </button>
 
                 <!-- 3. ERS Membership -->
-                <button type="button" onclick="openCertModal('ers')" class="text-start p-7 bg-paper/[0.03] hover:bg-paper/[0.07] dark-hairline-all hover:border-bronze-400/60 transition-all group flex flex-col justify-between min-h-[210px]">
-                    <div class="flex items-start justify-between gap-3">
-                        <span class="font-en text-[11px] tracking-[0.18em] uppercase text-bronze-400 font-semibold">ERS ID #303342</span>
-                        <i data-lucide="eye" class="w-4 h-4 text-paper/40 group-hover:text-bronze-300 transition-colors"></i>
+                <button type="button" onclick="openCertModal('ers')" class="vault-card anim-3d text-start p-7 group flex flex-col justify-between min-h-[220px]" style="--d: 180ms;">
+                    <div class="flex items-start justify-between gap-3 relative z-10">
+                        <span class="font-en text-[11px] tracking-[0.18em] uppercase text-bronze-300 font-semibold">ERS ID #303342</span>
+                        <i data-lucide="eye" class="w-4 h-4 text-paper/40 group-hover:text-bronze-200 transition-colors"></i>
                     </div>
-                    <div class="my-5">
-                        <h3 class="text-xl font-bold text-paper" data-i18n="cert3_title">انجمن راینولوژی اروپا (ERS)</h3>
-                        <p class="font-en text-xs text-paper/55 mt-1">European Rhinologic Society • 2025–2031</p>
+                    <div class="my-5 relative z-10">
+                        <h3 class="text-xl font-bold text-paper group-hover:text-bronze-200 transition-colors" data-i18n="cert3_title">انجمن راینولوژی اروپا (ERS)</h3>
+                        <p class="font-en text-xs text-paper/55 mt-1.5">European Rhinologic Society • 2025–2031</p>
                     </div>
-                    <div class="pt-4 dark-hairline-t flex items-center justify-between text-xs text-paper/60">
+                    <div class="pt-4 dark-hairline-t flex items-center justify-between text-xs text-paper/65 relative z-10">
                         <span>Junior Member</span>
                         <span class="text-bronze-300 font-semibold group-hover:underline" data-i18n="cert_view">مشاهده مدرک</span>
                     </div>
                 </button>
 
                 <!-- 4. ARS Membership -->
-                <button type="button" onclick="openCertModal('ars')" class="text-start p-7 bg-paper/[0.03] hover:bg-paper/[0.07] dark-hairline-all hover:border-bronze-400/60 transition-all group flex flex-col justify-between min-h-[210px]">
-                    <div class="flex items-start justify-between gap-3">
-                        <span class="font-en text-[11px] tracking-[0.18em] uppercase text-bronze-400 font-semibold">ARS NO. 3647</span>
-                        <i data-lucide="eye" class="w-4 h-4 text-paper/40 group-hover:text-bronze-300 transition-colors"></i>
+                <button type="button" onclick="openCertModal('ars')" class="vault-card anim-3d text-start p-7 group flex flex-col justify-between min-h-[220px]" style="--d: 240ms;">
+                    <div class="flex items-start justify-between gap-3 relative z-10">
+                        <span class="font-en text-[11px] tracking-[0.18em] uppercase text-bronze-300 font-semibold">ARS NO. 3647</span>
+                        <i data-lucide="eye" class="w-4 h-4 text-paper/40 group-hover:text-bronze-200 transition-colors"></i>
                     </div>
-                    <div class="my-5">
-                        <h3 class="text-xl font-bold text-paper" data-i18n="cert4_title">انجمن راینولوژی آمریکا (ARS)</h3>
-                        <p class="font-en text-xs text-paper/55 mt-1">American Rhinologic Society • Member in Good Standing</p>
+                    <div class="my-5 relative z-10">
+                        <h3 class="text-xl font-bold text-paper group-hover:text-bronze-200 transition-colors" data-i18n="cert4_title">انجمن راینولوژی آمریکا (ARS)</h3>
+                        <p class="font-en text-xs text-paper/55 mt-1.5">American Rhinologic Society • Member in Good Standing</p>
                     </div>
-                    <div class="pt-4 dark-hairline-t flex items-center justify-between text-xs text-paper/60">
+                    <div class="pt-4 dark-hairline-t flex items-center justify-between text-xs text-paper/65 relative z-10">
                         <span data-i18n="cert4_sub">عضویت رسمی ۲۰۲۵</span>
                         <span class="text-bronze-300 font-semibold group-hover:underline" data-i18n="cert_view">مشاهده مدرک</span>
                     </div>
                 </button>
 
                 <!-- 5. EROC 2026 Dubai -->
-                <button type="button" onclick="openCertModal('eroc_oral')" class="text-start p-7 bg-paper/[0.03] hover:bg-paper/[0.07] dark-hairline-all hover:border-bronze-400/60 transition-all group flex flex-col justify-between min-h-[210px]">
-                    <div class="flex items-start justify-between gap-3">
-                        <span class="font-en text-[11px] tracking-[0.18em] uppercase text-bronze-400 font-semibold">DUBAI • JAN 2026</span>
-                        <i data-lucide="eye" class="w-4 h-4 text-paper/40 group-hover:text-bronze-300 transition-colors"></i>
+                <button type="button" onclick="openCertModal('eroc_oral')" class="vault-card anim-3d text-start p-7 group flex flex-col justify-between min-h-[220px]" style="--d: 330ms;">
+                    <div class="flex items-start justify-between gap-3 relative z-10">
+                        <span class="font-en text-[11px] tracking-[0.18em] uppercase text-bronze-300 font-semibold">DUBAI • JAN 2026</span>
+                        <i data-lucide="eye" class="w-4 h-4 text-paper/40 group-hover:text-bronze-200 transition-colors"></i>
                     </div>
-                    <div class="my-5">
-                        <h3 class="text-xl font-bold text-paper" data-i18n="cert5_title">پانزدهمین کنگره جهانی EROC دبی</h3>
-                        <p class="font-en text-xs text-paper/55 mt-1">Oral Presentation • 2 ePosters • 42 DHA CME Points</p>
+                    <div class="my-5 relative z-10">
+                        <h3 class="text-xl font-bold text-paper group-hover:text-bronze-200 transition-colors" data-i18n="cert5_title">پانزدهمین کنگره جهانی EROC دبی</h3>
+                        <p class="font-en text-xs text-paper/55 mt-1.5">Oral Presentation • 2 ePosters • 42 DHA CME Points</p>
                     </div>
-                    <div class="pt-4 dark-hairline-t flex items-center justify-between text-xs text-paper/60">
+                    <div class="pt-4 dark-hairline-t flex items-center justify-between text-xs text-paper/65 relative z-10">
                         <span data-i18n="cert5_sub">۴ گواهینامه رسمی (AAO-HNS / DHA)</span>
                         <span class="text-bronze-300 font-semibold group-hover:underline" data-i18n="cert_view_multi">مشاهده مدارک</span>
                     </div>
                 </button>
 
                 <!-- 6. ERS Budapest 2025 & IRS Tehran 2024 -->
-                <button type="button" onclick="openCertModal('ers_budapest')" class="text-start p-7 bg-paper/[0.03] hover:bg-paper/[0.07] dark-hairline-all hover:border-bronze-400/60 transition-all group flex flex-col justify-between min-h-[210px]">
-                    <div class="flex items-start justify-between gap-3">
-                        <span class="font-en text-[11px] tracking-[0.18em] uppercase text-bronze-400 font-semibold">BUDAPEST &amp; TEHRAN</span>
-                        <i data-lucide="eye" class="w-4 h-4 text-paper/40 group-hover:text-bronze-300 transition-colors"></i>
+                <button type="button" onclick="openCertModal('ers_budapest')" class="vault-card anim-3d text-start p-7 group flex flex-col justify-between min-h-[220px]" style="--d: 420ms;">
+                    <div class="flex items-start justify-between gap-3 relative z-10">
+                        <span class="font-en text-[11px] tracking-[0.18em] uppercase text-bronze-300 font-semibold">BUDAPEST &amp; TEHRAN</span>
+                        <i data-lucide="eye" class="w-4 h-4 text-paper/40 group-hover:text-bronze-200 transition-colors"></i>
                     </div>
-                    <div class="my-5">
-                        <h3 class="text-xl font-bold text-paper" data-i18n="cert6_title">کنگره ERS بوداپست و راینولوژی ایران</h3>
-                        <p class="font-en text-xs text-paper/55 mt-1">ERS-ISIAN-IRS 2025 (18.5 EACCME) • 8th IRS 2024</p>
+                    <div class="my-5 relative z-10">
+                        <h3 class="text-xl font-bold text-paper group-hover:text-bronze-200 transition-colors" data-i18n="cert6_title">کنگره ERS بوداپست و راینولوژی ایران</h3>
+                        <p class="font-en text-xs text-paper/55 mt-1.5">ERS-ISIAN-IRS 2025 (18.5 EACCME) • 8th IRS 2024</p>
                     </div>
-                    <div class="pt-4 dark-hairline-t flex items-center justify-between text-xs text-paper/60">
+                    <div class="pt-4 dark-hairline-t flex items-center justify-between text-xs text-paper/65 relative z-10">
                         <span data-i18n="cert6_sub">۲ گواهینامه کنگره بین‌المللی</span>
                         <span class="text-bronze-300 font-semibold group-hover:underline" data-i18n="cert_view_multi">مشاهده مدارک</span>
                     </div>
@@ -814,45 +1068,45 @@
             </div>
 
             <!-- National Board Distinction Banner -->
-            <div class="mt-8 p-6 sm:p-8 bg-surgical/45 dark-hairline-all flex flex-col md:flex-row md:items-center justify-between gap-4 reveal">
+            <div class="mt-9 p-6 sm:p-8 bg-gradient-to-l from-surgical/60 via-surgical/40 to-bronze-500/15 border border-bronze-400/35 flex flex-col md:flex-row md:items-center justify-between gap-4 anim-rise">
                 <div class="flex items-start sm:items-center gap-4">
-                    <div class="w-11 h-11 shrink-0 dark-hairline-all flex items-center justify-center text-bronze-300">
+                    <div class="w-12 h-12 shrink-0 border border-bronze-400/45 bg-ink/40 flex items-center justify-center text-bronze-300">
                         <i data-lucide="medal" class="w-5 h-5"></i>
                     </div>
                     <div>
-                        <span class="font-en text-[10px] tracking-[0.22em] uppercase text-bronze-300 block">NATIONAL BOARD &amp; ACADEMIC FACULTY</span>
+                        <span class="font-en text-[10px] tracking-[0.24em] uppercase text-bronze-300 block">NATIONAL BOARD &amp; ACADEMIC FACULTY</span>
                         <h3 class="text-base sm:text-lg font-bold text-paper mt-0.5" data-i18n="board_banner_title">رتبه برتر هفتاد و سومین دوره آزمون دانشنامه (بورد) تخصصی کشور</h3>
-                        <p class="text-xs text-paper/65 mt-1" data-i18n="board_banner_sub">عضو هیئت علمی گروه گوش، حلق و بینی و جراحی سر و گردن — دانشگاه علوم پزشکی ایران</p>
+                        <p class="text-xs text-paper/70 mt-1" data-i18n="board_banner_sub">عضو هیئت علمی گروه گوش، حلق و بینی و جراحی سر و گردن — دانشگاه علوم پزشکی ایران</p>
                     </div>
                 </div>
-                <span class="font-en text-xs text-bronze-300 dark-hairline-all px-3.5 py-2 self-start md:self-center shrink-0">VERIFIED BOARD</span>
+                <span class="font-en text-xs text-bronze-200 border border-bronze-400/45 bg-ink/40 px-4 py-2 self-start md:self-center shrink-0 tracking-[0.14em]">VERIFIED BOARD</span>
             </div>
         </div>
     </section>
 
-    <!-- ==================== 7. ACADEMIC & CONGRESS TIMELINE ==================== -->
-    <section id="academic" class="py-20 lg:py-28 hairline-b">
+    <!-- ==================== 7. ACADEMIC & CONGRESS TIMELINE (SEQUENTIAL CASCADE) ==================== -->
+    <section id="academic" class="py-20 lg:py-28 border-b border-bronze-500/20">
         <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
 
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 hairline-b reveal">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-bronze-500/20 anim-blur">
                 <div>
-                    <span class="font-en text-xs uppercase tracking-[0.24em] text-bronze-600 font-semibold">04 / Academic Record</span>
-                    <h2 class="text-3xl sm:text-5xl font-black text-ink mt-2" data-i18n="congress_heading">کارنامه کنگره‌ها و ارائه‌های علمی</h2>
+                    <span class="font-en text-xs uppercase tracking-[0.24em] text-bronze-600 font-bold gold-rule">IV / Academic Record</span>
+                    <h2 class="text-3xl sm:text-5xl font-black text-ink mt-2.5" data-i18n="congress_heading">کارنامه کنگره‌ها و ارائه‌های علمی</h2>
                 </div>
                 <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="فیلتر کنگره‌ها">
-                    <button type="button" data-filter="all" class="congress-filter bg-ink text-paper text-xs font-bold px-4 py-2.5 transition-colors" data-i18n="filter_all">همه کنگره‌ها</button>
-                    <button type="button" data-filter="intl" class="congress-filter hairline-all bg-paper text-ink/75 hover:bg-ink hover:text-paper text-xs font-semibold px-4 py-2.5 transition-colors" data-i18n="filter_intl">بین‌المللی</button>
-                    <button type="button" data-filter="natl" class="congress-filter hairline-all bg-paper text-ink/75 hover:bg-ink hover:text-paper text-xs font-semibold px-4 py-2.5 transition-colors" data-i18n="filter_natl">داخلی</button>
+                    <button type="button" data-filter="all" class="congress-filter bg-ink text-paper border border-ink text-xs font-bold px-4 py-2.5 transition-colors" data-i18n="filter_all">همه کنگره‌ها</button>
+                    <button type="button" data-filter="intl" class="congress-filter border border-bronze-500/35 bg-ivory text-ink/75 hover:bg-ink hover:text-paper text-xs font-semibold px-4 py-2.5 transition-colors" data-i18n="filter_intl">بین‌المللی</button>
+                    <button type="button" data-filter="natl" class="congress-filter border border-bronze-500/35 bg-ivory text-ink/75 hover:bg-ink hover:text-paper text-xs font-semibold px-4 py-2.5 transition-colors" data-i18n="filter_natl">داخلی</button>
                 </div>
             </div>
 
-            <div id="congress-list" class="divide-y divide-ink/10 mt-4 reveal">
+            <div id="congress-list" class="divide-y divide-bronze-500/15 mt-4">
 
                 <!-- Item 1 -->
-                <div class="congress-item py-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-start" data-type="intl">
+                <div class="congress-item anim-row py-7 px-3 -mx-3 hover:bg-ivory/70 transition-colors grid grid-cols-1 md:grid-cols-12 gap-4 items-start" style="--d: 0ms;" data-type="intl">
                     <div class="md:col-span-2">
-                        <span class="font-en text-sm font-bold text-surgical">2026</span>
-                        <span class="block text-xs text-ink/50 mt-0.5" data-i18n="c1_loc">دبی، امارات</span>
+                        <span class="font-serif italic text-xl font-bold text-surgical">2026</span>
+                        <span class="block text-xs text-bronze-600 font-medium mt-0.5" data-i18n="c1_loc">دبی، امارات</span>
                     </div>
                     <div class="md:col-span-7 space-y-1.5">
                         <h3 class="text-lg font-extrabold text-ink" data-i18n="c1_title">پانزدهمین کنگره جهانی EROC Global Forum</h3>
@@ -860,17 +1114,17 @@
                             ارائه سخنرانی (Oral Presentation) با موضوع هوش مصنوعی و بیوپرینتینگ در بازسازی جراحی سر و گردن، به همراه ۲ پوستر علمی (ePoster) درباره کارسینوم آدنوئید کیستیک سر و گردن و کیست نادر غدد بزاقی توباریال.
                         </p>
                     </div>
-                    <div class="md:col-span-3 flex md:justify-end items-center gap-2">
-                        <span class="text-[11px] font-bold px-3 py-1 bg-surgical/10 text-surgical" data-i18n="c1_badge">سخنرانی + ۲ پوستر</span>
+                    <div class="md:col-span-3 flex md:justify-end items-center gap-2.5">
+                        <span class="text-[11px] font-bold px-3 py-1 bg-surgical/10 text-surgical border border-surgical/15" data-i18n="c1_badge">سخنرانی + ۲ پوستر</span>
                         <button type="button" onclick="openCertModal('eroc_oral')" class="text-xs font-semibold text-bronze-600 hover:text-ink underline underline-offset-4" data-i18n="c_cert_btn">گواهینامه</button>
                     </div>
                 </div>
 
                 <!-- Item 2 -->
-                <div class="congress-item py-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-start" data-type="intl">
+                <div class="congress-item anim-row py-7 px-3 -mx-3 hover:bg-ivory/70 transition-colors grid grid-cols-1 md:grid-cols-12 gap-4 items-start" style="--d: 90ms;" data-type="intl">
                     <div class="md:col-span-2">
-                        <span class="font-en text-sm font-bold text-surgical">2025</span>
-                        <span class="block text-xs text-ink/50 mt-0.5" data-i18n="c2_loc">بوداپست، مجارستان</span>
+                        <span class="font-serif italic text-xl font-bold text-surgical">2025</span>
+                        <span class="block text-xs text-bronze-600 font-medium mt-0.5" data-i18n="c2_loc">بوداپست، مجارستان</span>
                     </div>
                     <div class="md:col-span-7 space-y-1.5">
                         <h3 class="text-lg font-extrabold text-ink" data-i18n="c2_title">سی‌امین کنگره انجمن راینولوژی اروپا (ERS-ISIAN-IRS)</h3>
@@ -878,17 +1132,17 @@
                             مشارکت علمی در کنگره مشترک راینولوژی اروپا و دریافت ۱۸.۵ امتیاز بازآموزی معتبر اروپایی (EACCME / UEMS).
                         </p>
                     </div>
-                    <div class="md:col-span-3 flex md:justify-end items-center gap-2">
-                        <span class="text-[11px] font-bold px-3 py-1 bg-stone text-ink" data-i18n="c2_badge">بین‌المللی • اروپا</span>
+                    <div class="md:col-span-3 flex md:justify-end items-center gap-2.5">
+                        <span class="text-[11px] font-bold px-3 py-1 bg-stone text-ink border border-bronze-500/20" data-i18n="c2_badge">بین‌المللی • اروپا</span>
                         <button type="button" onclick="openCertModal('ers_budapest')" class="text-xs font-semibold text-bronze-600 hover:text-ink underline underline-offset-4" data-i18n="c_cert_btn">گواهینامه</button>
                     </div>
                 </div>
 
                 <!-- Item 3 -->
-                <div class="congress-item py-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-start" data-type="natl">
+                <div class="congress-item anim-row py-7 px-3 -mx-3 hover:bg-ivory/70 transition-colors grid grid-cols-1 md:grid-cols-12 gap-4 items-start" style="--d: 180ms;" data-type="natl">
                     <div class="md:col-span-2">
-                        <span class="font-en text-sm font-bold text-surgical">1403 / 2024</span>
-                        <span class="block text-xs text-ink/50 mt-0.5" data-i18n="c3_loc">تهران، ایران</span>
+                        <span class="font-serif italic text-xl font-bold text-surgical">1403 / 2024</span>
+                        <span class="block text-xs text-bronze-600 font-medium mt-0.5" data-i18n="c3_loc">تهران، ایران</span>
                     </div>
                     <div class="md:col-span-7 space-y-1.5">
                         <h3 class="text-lg font-extrabold text-ink" data-i18n="c3_title">کنگره سالیانه انجمن گوش، حلق و بینی و جراحی سر و گردن ایران</h3>
@@ -896,16 +1150,16 @@
                             ارائه سخنرانی علمی در بزرگ‌ترین گردهمایی تخصصی جراحان گوش، حلق و بینی کشور.
                         </p>
                     </div>
-                    <div class="md:col-span-3 flex md:justify-end items-center gap-2">
-                        <span class="text-[11px] font-bold px-3 py-1 bg-surgical/10 text-surgical" data-i18n="c3_badge">سخنران علمی</span>
+                    <div class="md:col-span-3 flex md:justify-end items-center gap-2.5">
+                        <span class="text-[11px] font-bold px-3 py-1 bg-surgical/10 text-surgical border border-surgical/15" data-i18n="c3_badge">سخنران علمی</span>
                     </div>
                 </div>
 
                 <!-- Item 4 -->
-                <div class="congress-item py-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-start" data-type="natl">
+                <div class="congress-item anim-row py-7 px-3 -mx-3 hover:bg-ivory/70 transition-colors grid grid-cols-1 md:grid-cols-12 gap-4 items-start" style="--d: 270ms;" data-type="natl">
                     <div class="md:col-span-2">
-                        <span class="font-en text-sm font-bold text-surgical">2024</span>
-                        <span class="block text-xs text-ink/50 mt-0.5" data-i18n="c4_loc">تهران، ایران</span>
+                        <span class="font-serif italic text-xl font-bold text-surgical">2024</span>
+                        <span class="block text-xs text-bronze-600 font-medium mt-0.5" data-i18n="c4_loc">تهران، ایران</span>
                     </div>
                     <div class="md:col-span-7 space-y-1.5">
                         <h3 class="text-lg font-extrabold text-ink" data-i18n="c4_title">هشتمین کنگره بین‌المللی انجمن علمی راینولوژی ایران</h3>
@@ -913,17 +1167,17 @@
                             مشارکت علمی تحت حمایت انجمن‌های اروپایی EAFPS، PAAFPRS و EUFOREA (آبان ۱۴۰۳، تهران).
                         </p>
                     </div>
-                    <div class="md:col-span-3 flex md:justify-end items-center gap-2">
-                        <span class="text-[11px] font-bold px-3 py-1 bg-stone text-ink" data-i18n="c4_badge">بین‌المللی داخلی</span>
+                    <div class="md:col-span-3 flex md:justify-end items-center gap-2.5">
+                        <span class="text-[11px] font-bold px-3 py-1 bg-stone text-ink border border-bronze-500/20" data-i18n="c4_badge">بین‌المللی داخلی</span>
                         <button type="button" onclick="openCertModal('irs_2024')" class="text-xs font-semibold text-bronze-600 hover:text-ink underline underline-offset-4" data-i18n="c_cert_btn">گواهینامه</button>
                     </div>
                 </div>
 
                 <!-- Item 5 -->
-                <div class="congress-item py-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-start" data-type="intl">
+                <div class="congress-item anim-row py-7 px-3 -mx-3 hover:bg-ivory/70 transition-colors grid grid-cols-1 md:grid-cols-12 gap-4 items-start" style="--d: 360ms;" data-type="intl">
                     <div class="md:col-span-2">
-                        <span class="font-en text-sm font-bold text-surgical">1397 / 2018</span>
-                        <span class="block text-xs text-ink/50 mt-0.5" data-i18n="c5_loc">ورشو، لهستان</span>
+                        <span class="font-serif italic text-xl font-bold text-surgical">1397 / 2018</span>
+                        <span class="block text-xs text-bronze-600 font-medium mt-0.5" data-i18n="c5_loc">ورشو، لهستان</span>
                     </div>
                     <div class="md:col-span-7 space-y-1.5">
                         <h3 class="text-lg font-extrabold text-ink" data-i18n="c5_title">کنگره بین‌المللی پزشکی ورشو (WIMC)</h3>
@@ -931,8 +1185,8 @@
                             حضور و فعالیت پژوهشی بین‌المللی در دوره پزشکی عمومی — Warsaw International Medical Congress.
                         </p>
                     </div>
-                    <div class="md:col-span-3 flex md:justify-end items-center gap-2">
-                        <span class="text-[11px] font-bold px-3 py-1 bg-stone text-ink" data-i18n="c5_badge">بین‌المللی • اروپا</span>
+                    <div class="md:col-span-3 flex md:justify-end items-center gap-2.5">
+                        <span class="text-[11px] font-bold px-3 py-1 bg-stone text-ink border border-bronze-500/20" data-i18n="c5_badge">بین‌المللی • اروپا</span>
                     </div>
                 </div>
 
@@ -940,14 +1194,14 @@
         </div>
     </section>
 
-    <!-- ==================== 8. HOSPITALS & APPOINTMENTS ==================== -->
-    <section id="appointments" class="py-20 lg:py-28 bg-stone/40 hairline-b">
+    <!-- ==================== 8. HOSPITALS & APPOINTMENTS (PAIRED ZOOM REVEAL) ==================== -->
+    <section id="appointments" class="py-20 lg:py-28 bg-stone/45 border-b border-bronze-500/20">
         <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-12 hairline-b reveal">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-12 border-b border-bronze-500/20 anim-blur">
                 <div class="lg:col-span-5">
-                    <span class="font-en text-xs uppercase tracking-[0.24em] text-bronze-600 font-semibold">05 / Clinical Practice</span>
-                    <h2 class="text-3xl sm:text-5xl font-black text-ink mt-2" data-i18n="appt_heading">مراکز درمانی و نوبت‌دهی</h2>
+                    <span class="font-en text-xs uppercase tracking-[0.24em] text-bronze-600 font-bold gold-rule">V / Clinical Practice</span>
+                    <h2 class="text-3xl sm:text-5xl font-black text-ink mt-2.5" data-i18n="appt_heading">مراکز درمانی و نوبت‌دهی</h2>
                 </div>
                 <div class="lg:col-span-7 flex items-end">
                     <p class="text-ink/70 text-sm sm:text-base leading-8 max-w-2xl" data-i18n="appt_desc">
@@ -956,33 +1210,33 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-12 reveal">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-12">
 
                 <!-- Hospital 1: Hazrat Rasool Akram -->
-                <div class="bg-paper hairline-all p-7 sm:p-10 flex flex-col justify-between gap-8">
+                <div class="academic-frame p-7 sm:p-10 flex flex-col justify-between gap-8 anim-zoom" style="--d: 40ms;">
                     <div class="space-y-6">
                         <div class="flex items-start justify-between gap-4">
                             <div>
-                                <span class="font-en text-[11px] tracking-[0.18em] uppercase text-bronze-600 font-semibold">CENTER 01 • TEHRAN</span>
+                                <span class="font-en text-[11px] tracking-[0.18em] uppercase text-bronze-600 font-bold">CENTER 01 • TEHRAN</span>
                                 <h3 class="text-2xl font-black text-ink mt-1" data-i18n="h1_name">بیمارستان حضرت رسول اکرم (ص)</h3>
-                                <p class="text-xs text-ink/55 mt-1" data-i18n="h1_addr">تهران، ستارخان، خیابان نیایش — کلینیک تخصصی گوش، حلق و بینی</p>
+                                <p class="text-xs text-ink/60 mt-1" data-i18n="h1_addr">تهران، ستارخان، خیابان نیایش — کلینیک تخصصی گوش، حلق و بینی</p>
                             </div>
-                            <span class="w-10 h-10 hairline-all flex items-center justify-center text-surgical shrink-0">
+                            <span class="w-11 h-11 border border-bronze-500/35 bg-ivory flex items-center justify-center text-surgical shrink-0">
                                 <i data-lucide="building-2" class="w-5 h-5"></i>
                             </span>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div class="p-4 bg-stone/55 hairline-all">
+                            <div class="p-4 bg-ivory border border-bronze-500/20">
                                 <span class="text-[11px] text-ink/55 block" data-i18n="visit_time_lbl">زمان ویزیت</span>
                                 <span class="text-sm font-extrabold text-ink mt-1 block" data-i18n="h1_time">شنبه‌ها • ۸:۰۰ الی ۱۱:۰۰ صبح</span>
                             </div>
-                            <div class="p-4 bg-ink text-paper flex items-center justify-between gap-3">
+                            <div class="p-4 bg-gradient-to-l from-surgical to-ink text-paper border border-bronze-400/40 flex items-center justify-between gap-3">
                                 <div>
-                                    <span class="text-[11px] text-paper/65 block" data-i18n="doc_code_lbl">کد پزشک (نوبت تلفنی)</span>
-                                    <span class="font-en text-xl font-black text-bronze-300 tracking-wider mt-0.5 block">471</span>
+                                    <span class="text-[11px] text-paper/70 block" data-i18n="doc_code_lbl">کد پزشک (نوبت تلفنی)</span>
+                                    <span class="font-en text-xl font-black text-bronze-200 tracking-wider mt-0.5 block">471</span>
                                 </div>
-                                <button id="copy-code-btn" type="button" onclick="copyDoctorCode('471')" class="text-[11px] font-semibold px-3 py-1.5 dark-hairline-all hover:bg-paper hover:text-ink transition-colors" data-i18n="copy_code_btn">
+                                <button id="copy-code-btn" type="button" onclick="copyDoctorCode('471')" class="text-[11px] font-semibold px-3 py-1.5 border border-bronze-300/40 hover:bg-bronze-300 hover:text-ink transition-colors" data-i18n="copy_code_btn">
                                     کپی کد
                                 </button>
                             </div>
@@ -990,30 +1244,30 @@
 
                         <ul class="space-y-3 text-sm text-ink/80">
                             <li class="flex items-start gap-2.5">
-                                <i data-lucide="phone-call" class="w-4 h-4 text-surgical mt-1 shrink-0"></i>
+                                <i data-lucide="phone-call" class="w-4 h-4 text-bronze-600 mt-1 shrink-0"></i>
                                 <span data-i18n="h1_m1">نوبت‌دهی تلفنی: تماس با 021-64354 و وارد کردن کد ۴۷۱</span>
                             </li>
                             <li class="flex items-start gap-2.5">
-                                <i data-lucide="globe" class="w-4 h-4 text-surgical mt-1 shrink-0"></i>
+                                <i data-lucide="globe" class="w-4 h-4 text-bronze-600 mt-1 shrink-0"></i>
                                 <span data-i18n="h1_m2">نوبت‌دهی آنلاین: سامانه رسمی نوبت‌دهی اینترنتی بیمارستان حضرت رسول اکرم (ص)</span>
                             </li>
                             <li class="flex items-start gap-2.5">
-                                <i data-lucide="user-check" class="w-4 h-4 text-surgical mt-1 shrink-0"></i>
+                                <i data-lucide="user-check" class="w-4 h-4 text-bronze-600 mt-1 shrink-0"></i>
                                 <span data-i18n="h1_m3">مراجعه حضوری: پذیرش درمانگاه تخصصی گوش، حلق و بینی در صبح روزهای شنبه</span>
                             </li>
                         </ul>
                     </div>
 
-                    <div class="flex flex-wrap gap-3 pt-4 hairline-t">
-                        <a href="https://nobatrasool.iums.ac.ir" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-ink hover:bg-surgical text-paper font-bold text-sm py-4 px-6 transition-colors">
+                    <div class="flex flex-wrap gap-3 pt-4 border-t border-bronze-500/20">
+                        <a href="https://nobatrasool.iums.ac.ir" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 btn-luxury text-paper font-bold text-sm py-4 px-6">
                             <span data-i18n="online_booking_btn">سامانه نوبت‌دهی آنلاین</span>
-                            <i data-lucide="arrow-up-left" class="w-4 h-4"></i>
+                            <i data-lucide="arrow-up-left" class="w-4 h-4 text-bronze-300"></i>
                         </a>
-                        <a href="tel:02164354" class="inline-flex items-center justify-center gap-2 hairline-all hover:bg-ink hover:text-paper text-ink font-semibold text-sm py-4 px-5 transition-colors">
+                        <a href="tel:02164354" class="inline-flex items-center justify-center gap-2 border border-bronze-500/35 bg-ivory hover:bg-ink hover:text-paper text-ink font-semibold text-sm py-4 px-5 transition-colors">
                             <i data-lucide="phone" class="w-4 h-4"></i>
                             <span class="font-en" dir="ltr">021-64354</span>
                         </a>
-                        <a href="https://www.google.com/maps/search/?api=1&query=Hazrat+Rasool+Akram+Hospital+Tehran" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 hairline-all hover:bg-ink hover:text-paper text-ink font-semibold text-sm py-4 px-5 transition-colors">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Hazrat+Rasool+Akram+Hospital+Tehran" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 border border-bronze-500/35 bg-ivory hover:bg-ink hover:text-paper text-ink font-semibold text-sm py-4 px-5 transition-colors">
                             <i data-lucide="map-pin" class="w-4 h-4"></i>
                             <span data-i18n="directions_btn">مسیریابی</span>
                         </a>
@@ -1021,25 +1275,25 @@
                 </div>
 
                 <!-- Hospital 2: Hazrat Ali Asghar -->
-                <div class="bg-paper hairline-all p-7 sm:p-10 flex flex-col justify-between gap-8">
+                <div class="academic-frame p-7 sm:p-10 flex flex-col justify-between gap-8 anim-zoom" style="--d: 160ms;">
                     <div class="space-y-6">
                         <div class="flex items-start justify-between gap-4">
                             <div>
-                                <span class="font-en text-[11px] tracking-[0.18em] uppercase text-bronze-600 font-semibold">CENTER 02 • TEHRAN</span>
+                                <span class="font-en text-[11px] tracking-[0.18em] uppercase text-bronze-600 font-bold">CENTER 02 • TEHRAN</span>
                                 <h3 class="text-2xl font-black text-ink mt-1" data-i18n="h2_name">بیمارستان حضرت علی‌اصغر (ع)</h3>
-                                <p class="text-xs text-ink/55 mt-1" data-i18n="h2_addr">تهران، خیابان وحید دستگردی (ظفر) — درمانگاه تخصصی گوش، حلق و بینی</p>
+                                <p class="text-xs text-ink/60 mt-1" data-i18n="h2_addr">تهران، خیابان وحید دستگردی (ظفر) — درمانگاه تخصصی گوش، حلق و بینی</p>
                             </div>
-                            <span class="w-10 h-10 hairline-all flex items-center justify-center text-surgical shrink-0">
+                            <span class="w-11 h-11 border border-bronze-500/35 bg-ivory flex items-center justify-center text-surgical shrink-0">
                                 <i data-lucide="hospital" class="w-5 h-5"></i>
                             </span>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div class="p-4 bg-stone/55 hairline-all">
+                            <div class="p-4 bg-ivory border border-bronze-500/20">
                                 <span class="text-[11px] text-ink/55 block" data-i18n="visit_time_lbl">زمان ویزیت</span>
                                 <span class="text-sm font-extrabold text-ink mt-1 block" data-i18n="h2_time">سه‌شنبه‌ها • ۸:۰۰ الی ۱۰:۰۰ صبح</span>
                             </div>
-                            <div class="p-4 bg-stone/55 hairline-all">
+                            <div class="p-4 bg-ivory border border-bronze-500/20">
                                 <span class="text-[11px] text-ink/55 block" data-i18n="uni_portal_lbl">سامانه دانشگاهی</span>
                                 <span class="text-sm font-extrabold text-surgical mt-1 block" data-i18n="h2_portal">نوبت‌دهی مستقیم اینترنتی</span>
                             </div>
@@ -1047,22 +1301,22 @@
 
                         <ul class="space-y-3 text-sm text-ink/80">
                             <li class="flex items-start gap-2.5">
-                                <i data-lucide="globe" class="w-4 h-4 text-surgical mt-1 shrink-0"></i>
+                                <i data-lucide="globe" class="w-4 h-4 text-bronze-600 mt-1 shrink-0"></i>
                                 <span data-i18n="h2_m1">نوبت‌دهی آنلاین مستقیم: رزرو سریع از طریق پروفایل رسمی دانشگاه علوم پزشکی ایران</span>
                             </li>
                             <li class="flex items-start gap-2.5">
-                                <i data-lucide="user-check" class="w-4 h-4 text-surgical mt-1 shrink-0"></i>
+                                <i data-lucide="user-check" class="w-4 h-4 text-bronze-600 mt-1 shrink-0"></i>
                                 <span data-i18n="h2_m2">مراجعه حضوری: پذیرش درمانگاه تخصصی بیمارستان در صبح روزهای سه‌شنبه</span>
                             </li>
                         </ul>
                     </div>
 
-                    <div class="flex flex-wrap gap-3 pt-4 hairline-t">
-                        <a href="https://nobat1.iums.ac.ir/book/account/6336?lang=fa" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-ink hover:bg-surgical text-paper font-bold text-sm py-4 px-6 transition-colors">
+                    <div class="flex flex-wrap gap-3 pt-4 border-t border-bronze-500/20">
+                        <a href="https://nobat1.iums.ac.ir/book/account/6336?lang=fa" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 btn-luxury text-paper font-bold text-sm py-4 px-6">
                             <span data-i18n="h2_btn">ورود به سامانه نوبت‌دهی</span>
-                            <i data-lucide="arrow-up-left" class="w-4 h-4"></i>
+                            <i data-lucide="arrow-up-left" class="w-4 h-4 text-bronze-300"></i>
                         </a>
-                        <a href="https://www.google.com/maps/search/?api=1&query=Ali+Asghar+Children+Hospital+Tehran" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 hairline-all hover:bg-ink hover:text-paper text-ink font-semibold text-sm py-4 px-6 transition-colors">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Ali+Asghar+Children+Hospital+Tehran" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 border border-bronze-500/35 bg-ivory hover:bg-ink hover:text-paper text-ink font-semibold text-sm py-4 px-6 transition-colors">
                             <i data-lucide="map-pin" class="w-4 h-4"></i>
                             <span data-i18n="directions_btn">مسیریابی</span>
                         </a>
@@ -1073,14 +1327,14 @@
         </div>
     </section>
 
-    <!-- ==================== 9. CLINICAL INSIGHTS & SURGICAL GUIDES ==================== -->
-    <section id="insights" class="py-20 lg:py-28 hairline-b">
+    <!-- ==================== 9. CLINICAL INSIGHTS (STAGGERED EDITORIAL RISE) ==================== -->
+    <section id="insights" class="py-20 lg:py-28 border-b border-bronze-500/20">
         <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-12 hairline-b reveal">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-12 border-b border-bronze-500/20 anim-blur">
                 <div class="lg:col-span-5">
-                    <span class="font-en text-xs uppercase tracking-[0.24em] text-bronze-600 font-semibold">06 / Clinical Insights</span>
-                    <h2 class="text-3xl sm:text-5xl font-black text-ink mt-2" data-i18n="insights_heading">یادداشت‌های علمی و راهنمای جراحی‌ها</h2>
+                    <span class="font-en text-xs uppercase tracking-[0.24em] text-bronze-600 font-bold gold-rule">VI / Clinical Insights</span>
+                    <h2 class="text-3xl sm:text-5xl font-black text-ink mt-2.5" data-i18n="insights_heading">یادداشت‌های علمی و راهنمای جراحی‌ها</h2>
                 </div>
                 <div class="lg:col-span-7 flex items-end">
                     <p class="text-ink/70 text-sm sm:text-base leading-8 max-w-2xl" data-i18n="insights_desc">
@@ -1089,13 +1343,13 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12 reveal">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
 
                 <!-- Article 1 -->
-                <article class="bg-paper hairline-all p-7 sm:p-8 flex flex-col justify-between hover:border-ink/40 transition-colors group">
+                <article class="luxury-card p-7 sm:p-8 flex flex-col justify-between group anim-rise" style="--d: 0ms;">
                     <div class="space-y-4">
                         <div class="flex items-center justify-between text-[11px]">
-                            <span class="font-en uppercase tracking-[0.18em] text-bronze-600 font-semibold">Laryngology</span>
+                            <span class="font-en uppercase tracking-[0.18em] text-bronze-600 font-bold">Laryngology</span>
                             <span class="text-ink/45" data-i18n="read_3m">مطالعه ۳ دقیقه</span>
                         </div>
                         <h3 class="text-xl font-bold text-ink leading-snug group-hover:text-surgical transition-colors" data-i18n="art1_title">
@@ -1105,9 +1359,9 @@
                             تفاوت التهاب ساده حنجره با ضایعات خوش‌خیم تار صوتی (ندول، پولیپ و کیست) و اهمیت معاینه دقیق حنجره در افراد سیگاری و شاغلین با مصرف صدای بالا.
                         </p>
                     </div>
-                    <div class="pt-6 mt-6 hairline-t flex items-center justify-between">
-                        <span class="text-xs text-ink/50" data-i18n="art1_cat">تشخیص و درمان صدا</span>
-                        <button type="button" onclick="openArticle('hoarseness')" class="inline-flex items-center gap-1.5 text-xs font-bold text-surgical hover:text-ink editorial-link">
+                    <div class="pt-6 mt-6 border-t border-bronze-500/20 flex items-center justify-between">
+                        <span class="text-xs text-ink/55" data-i18n="art1_cat">تشخیص و درمان صدا</span>
+                        <button type="button" onclick="openArticle('hoarseness')" class="inline-flex items-center gap-1.5 text-xs font-bold text-surgical hover:text-bronze-600 editorial-link">
                             <span data-i18n="read_guide">مطالعه راهنما</span>
                             <i data-lucide="arrow-up-left" class="w-3.5 h-3.5"></i>
                         </button>
@@ -1115,10 +1369,10 @@
                 </article>
 
                 <!-- Article 2 -->
-                <article class="bg-paper hairline-all p-7 sm:p-8 flex flex-col justify-between hover:border-ink/40 transition-colors group">
+                <article class="luxury-card p-7 sm:p-8 flex flex-col justify-between group anim-rise" style="--d: 130ms;">
                     <div class="space-y-4">
                         <div class="flex items-center justify-between text-[11px]">
-                            <span class="font-en uppercase tracking-[0.18em] text-bronze-600 font-semibold">Rhinology • FESS</span>
+                            <span class="font-en uppercase tracking-[0.18em] text-bronze-600 font-bold">Rhinology • FESS</span>
                             <span class="text-ink/45" data-i18n="read_4m">مطالعه ۴ دقیقه</span>
                         </div>
                         <h3 class="text-xl font-bold text-ink leading-snug group-hover:text-surgical transition-colors" data-i18n="art2_title">
@@ -1128,9 +1382,9 @@
                             بررسی نقش درمان دارویی پیش از عمل، نحوه انجام جراحی بدون برش خارجی، کنترل پولیپوز بینی و مراقبت‌های شستشو پس از جراحی برای جلوگیری از عود.
                         </p>
                     </div>
-                    <div class="pt-6 mt-6 hairline-t flex items-center justify-between">
-                        <span class="text-xs text-ink/50" data-i18n="art2_cat">بینی و سینوس</span>
-                        <button type="button" onclick="openArticle('fess')" class="inline-flex items-center gap-1.5 text-xs font-bold text-surgical hover:text-ink editorial-link">
+                    <div class="pt-6 mt-6 border-t border-bronze-500/20 flex items-center justify-between">
+                        <span class="text-xs text-ink/55" data-i18n="art2_cat">بینی و سینوس</span>
+                        <button type="button" onclick="openArticle('fess')" class="inline-flex items-center gap-1.5 text-xs font-bold text-surgical hover:text-bronze-600 editorial-link">
                             <span data-i18n="read_guide">مطالعه راهنما</span>
                             <i data-lucide="arrow-up-left" class="w-3.5 h-3.5"></i>
                         </button>
@@ -1138,10 +1392,10 @@
                 </article>
 
                 <!-- Article 3 -->
-                <article class="bg-paper hairline-all p-7 sm:p-8 flex flex-col justify-between hover:border-ink/40 transition-colors group">
+                <article class="luxury-card p-7 sm:p-8 flex flex-col justify-between group anim-rise" style="--d: 260ms;">
                     <div class="space-y-4">
                         <div class="flex items-center justify-between text-[11px]">
-                            <span class="font-en uppercase tracking-[0.18em] text-bronze-600 font-semibold">Facial Plastic</span>
+                            <span class="font-en uppercase tracking-[0.18em] text-bronze-600 font-bold">Facial Plastic</span>
                             <span class="text-ink/45" data-i18n="read_3m">مطالعه ۳ دقیقه</span>
                         </div>
                         <h3 class="text-xl font-bold text-ink leading-snug group-hover:text-surgical transition-colors" data-i18n="art3_title">
@@ -1151,9 +1405,9 @@
                             چرا اصلاح همزمان انحراف تیغه بینی و دریچه‌های تنفسی در کنار تغییرات ظاهری اهمیت حیاتی دارد و معیارهای یک نتیجه طبیعی و ماندگار چیست؟
                         </p>
                     </div>
-                    <div class="pt-6 mt-6 hairline-t flex items-center justify-between">
-                        <span class="text-xs text-ink/50" data-i18n="art3_cat">جراحی زیبایی و ترمیمی</span>
-                        <button type="button" onclick="openArticle('rhinoplasty')" class="inline-flex items-center gap-1.5 text-xs font-bold text-surgical hover:text-ink editorial-link">
+                    <div class="pt-6 mt-6 border-t border-bronze-500/20 flex items-center justify-between">
+                        <span class="text-xs text-ink/55" data-i18n="art3_cat">جراحی زیبایی و ترمیمی</span>
+                        <button type="button" onclick="openArticle('rhinoplasty')" class="inline-flex items-center gap-1.5 text-xs font-bold text-surgical hover:text-bronze-600 editorial-link">
                             <span data-i18n="read_guide">مطالعه راهنما</span>
                             <i data-lucide="arrow-up-left" class="w-3.5 h-3.5"></i>
                         </button>
@@ -1164,50 +1418,50 @@
         </div>
     </section>
 
-    <!-- ==================== 10. PATIENT GUIDE & FAQ ==================== -->
-    <section id="faq" class="py-20 lg:py-28 bg-stone/35 hairline-b">
+    <!-- ==================== 10. PATIENT GUIDE & FAQ (SEQUENTIAL ROW REVEAL) ==================== -->
+    <section id="faq" class="py-20 lg:py-28 bg-stone/35 border-b border-bronze-500/20">
         <div class="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12">
-            <div class="mb-12 reveal">
-                <span class="font-en text-xs uppercase tracking-[0.24em] text-bronze-600 font-semibold">07 / Patient Guide</span>
-                <h2 class="text-3xl sm:text-5xl font-black text-ink mt-2" data-i18n="faq_heading">سوالات پرتکرار بیماران</h2>
+            <div class="mb-12 anim-blur">
+                <span class="font-en text-xs uppercase tracking-[0.24em] text-bronze-600 font-bold gold-rule">VII / Patient Guide</span>
+                <h2 class="text-3xl sm:text-5xl font-black text-ink mt-2.5" data-i18n="faq_heading">سوالات پرتکرار بیماران</h2>
             </div>
 
-            <div class="divide-y divide-ink/12 hairline-t hairline-b reveal">
+            <div class="divide-y divide-bronze-500/20 border-t border-b border-bronze-500/25">
 
-                <div class="faq-item">
-                    <button type="button" class="faq-trigger w-full py-6 flex items-center justify-between gap-4 text-start">
-                        <span class="text-base sm:text-lg font-bold text-ink" data-i18n="faq1_q">چه زمانی گرفتگی صدا جدی است و نیاز به معاینه حنجره دارد؟</span>
-                        <i data-lucide="plus" class="faq-icon w-5 h-5 text-surgical shrink-0 transition-transform duration-300"></i>
+                <div class="faq-item anim-row" style="--d: 0ms;">
+                    <button type="button" class="faq-trigger w-full py-6 flex items-center justify-between gap-4 text-start group">
+                        <span class="text-base sm:text-lg font-bold text-ink group-hover:text-surgical transition-colors" data-i18n="faq1_q">چه زمانی گرفتگی صدا جدی است و نیاز به معاینه حنجره دارد؟</span>
+                        <i data-lucide="plus" class="faq-icon w-5 h-5 text-bronze-600 shrink-0 transition-transform duration-300"></i>
                     </button>
                     <div class="faq-content hidden pb-6 text-sm sm:text-base text-ink/75 leading-8" data-i18n="faq1_a">
                         هر گرفتگی صدا یا تغییر کیفیت صدا که بیش از ۲ تا ۳ هفته ادامه پیدا کند—به‌خصوص در افراد سیگاری، مصرف‌کنندگان قلیان یا شاغلینی که استفاده زیادی از صدای خود دارند—نیازمند معاینه مستقیم تارهای صوتی با اندوسکوپی و استروبوسکوپی حنجره است.
                     </div>
                 </div>
 
-                <div class="faq-item">
-                    <button type="button" class="faq-trigger w-full py-6 flex items-center justify-between gap-4 text-start">
-                        <span class="text-base sm:text-lg font-bold text-ink" data-i18n="faq2_q">آیا همه مشکلات و ضایعات تارهای صوتی نیاز به جراحی دارند؟</span>
-                        <i data-lucide="plus" class="faq-icon w-5 h-5 text-surgical shrink-0 transition-transform duration-300"></i>
+                <div class="faq-item anim-row" style="--d: 80ms;">
+                    <button type="button" class="faq-trigger w-full py-6 flex items-center justify-between gap-4 text-start group">
+                        <span class="text-base sm:text-lg font-bold text-ink group-hover:text-surgical transition-colors" data-i18n="faq2_q">آیا همه مشکلات و ضایعات تارهای صوتی نیاز به جراحی دارند؟</span>
+                        <i data-lucide="plus" class="faq-icon w-5 h-5 text-bronze-600 shrink-0 transition-transform duration-300"></i>
                     </button>
                     <div class="faq-content hidden pb-6 text-sm sm:text-base text-ink/75 leading-8" data-i18n="faq2_a">
                         خیر؛ بخش قابل توجهی از اختلالات صدا مانند ندول‌های اولیه تار صوتی، التهاب‌های ناشی از رفلاکس یا خستگی صوتی با درمان دارویی، اصلاح عادات صوتی و گفتاردرمانی تخصصی برطرف می‌شوند. جراحی میکروسکوپی حنجره (فونومیکروسکوپی) فقط در مواردی که اندیکاسیون علمی دقیق وجود داشته باشد توصیه می‌شود.
                     </div>
                 </div>
 
-                <div class="faq-item">
-                    <button type="button" class="faq-trigger w-full py-6 flex items-center justify-between gap-4 text-start">
-                        <span class="text-base sm:text-lg font-bold text-ink" data-i18n="faq3_q">تفاوت جراحی اندوسکوپیک سینوس (FESS) با روش‌های قدیمی چیست؟</span>
-                        <i data-lucide="plus" class="faq-icon w-5 h-5 text-surgical shrink-0 transition-transform duration-300"></i>
+                <div class="faq-item anim-row" style="--d: 160ms;">
+                    <button type="button" class="faq-trigger w-full py-6 flex items-center justify-between gap-4 text-start group">
+                        <span class="text-base sm:text-lg font-bold text-ink group-hover:text-surgical transition-colors" data-i18n="faq3_q">تفاوت جراحی اندوسکوپیک سینوس (FESS) با روش‌های قدیمی چیست؟</span>
+                        <i data-lucide="plus" class="faq-icon w-5 h-5 text-bronze-600 shrink-0 transition-transform duration-300"></i>
                     </button>
                     <div class="faq-content hidden pb-6 text-sm sm:text-base text-ink/75 leading-8" data-i18n="faq3_a">
                         در جراحی اندوسکوپیک سینوس تمام مراحل از طریق سوراخ‌های بینی و با دوربین‌های دقیق انجام می‌شود؛ بدون برش خارجی روی صورت، با حداقل خونریزی، حفظ مخاط سالم سینوس و دوره نقاهت بسیار کوتاه‌تر.
                     </div>
                 </div>
 
-                <div class="faq-item">
-                    <button type="button" class="faq-trigger w-full py-6 flex items-center justify-between gap-4 text-start">
-                        <span class="text-base sm:text-lg font-bold text-ink" data-i18n="faq4_q">برای ویزیت در بیمارستان حضرت رسول اکرم و علی‌اصغر چطور نوبت بگیرم؟</span>
-                        <i data-lucide="plus" class="faq-icon w-5 h-5 text-surgical shrink-0 transition-transform duration-300"></i>
+                <div class="faq-item anim-row" style="--d: 240ms;">
+                    <button type="button" class="faq-trigger w-full py-6 flex items-center justify-between gap-4 text-start group">
+                        <span class="text-base sm:text-lg font-bold text-ink group-hover:text-surgical transition-colors" data-i18n="faq4_q">برای ویزیت در بیمارستان حضرت رسول اکرم و علی‌اصغر چطور نوبت بگیرم؟</span>
+                        <i data-lucide="plus" class="faq-icon w-5 h-5 text-bronze-600 shrink-0 transition-transform duration-300"></i>
                     </button>
                     <div class="faq-content hidden pb-6 text-sm sm:text-base text-ink/75 leading-8" data-i18n="faq4_a">
                         در بیمارستان حضرت رسول اکرم (ص) شنبه‌ها از ساعت ۸ تا ۱۱ صبح از طریق تماس با شماره ۰۲۱-۶۴۳۵۴ (کد پزشک ۴۷۱)، سامانه آنلاین یا مراجعه حضوری؛ و در بیمارستان حضرت علی‌اصغر (ع) سه‌شنبه‌ها از ساعت ۸ تا ۱۰ صبح از طریق سامانه اینترنتی دانشگاه یا مراجعه حضوری امکان پذیرش وجود دارد.
@@ -1218,31 +1472,31 @@
         </div>
     </section>
 
-    <!-- ==================== 11. RICH ARCHITECTURAL DARK FOOTER ==================== -->
-    <footer class="relative bg-ink text-paper pt-14">
-        <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+    <!-- ==================== 11. RICH LUXURY DARK FOOTER ==================== -->
+    <footer class="relative vault-bg text-paper pt-16">
+        <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 anim-rise">
 
             <!-- Footer Top Identity Row -->
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-10 dark-hairline-b">
                 <div class="flex items-center gap-4">
-                    <div class="w-14 h-14 p-2 dark-hairline-all bg-paper/[0.04] shrink-0">
+                    <div class="w-14 h-14 p-2 border border-bronze-400/40 bg-paper/[0.04] shrink-0">
                         <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <path d="M22 102V18L50 44L78 18V102" stroke="#F6F4EF" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter"/>
-                            <path d="M38 56L50 62L62 56L60 76L50 82L40 76L38 56Z" fill="#C49F64"/>
-                            <line x1="50" y1="65" x2="50" y2="76" stroke="#0B0E13" stroke-width="2.4" stroke-linecap="round"/>
-                            <path d="M41 88C46 90.5 54 90.5 59 88" stroke="#D8BC8C" stroke-width="2.6" stroke-linecap="round"/>
-                            <path d="M41 94.5C46 97 54 97 59 94.5" stroke="#D8BC8C" stroke-width="2.6" stroke-linecap="round"/>
-                            <path d="M41 101C46 103.5 54 103.5 59 101" stroke="#D8BC8C" stroke-width="2.6" stroke-linecap="round"/>
-                            <path d="M95 36C95 24 85 18 76 22C68 25 65 36 72 46L93 70C101 79 98 92 86 93C79 94 74 97 73 103" stroke="#D8BC8C" stroke-width="4.5" stroke-linecap="round"/>
+                            <path d="M22 102V18L50 44L78 18V102" stroke="#F6F4EE" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter"/>
+                            <path d="M38 56L50 62L62 56L60 76L50 82L40 76L38 56Z" fill="#C59F5F"/>
+                            <line x1="50" y1="65" x2="50" y2="76" stroke="#0A0D12" stroke-width="2.4" stroke-linecap="round"/>
+                            <path d="M41 88C46 90.5 54 90.5 59 88" stroke="#DCC08E" stroke-width="2.6" stroke-linecap="round"/>
+                            <path d="M41 94.5C46 97 54 97 59 94.5" stroke="#DCC08E" stroke-width="2.6" stroke-linecap="round"/>
+                            <path d="M41 101C46 103.5 54 103.5 59 101" stroke="#DCC08E" stroke-width="2.6" stroke-linecap="round"/>
+                            <path d="M95 36C95 24 85 18 76 22C68 25 65 36 72 46L93 70C101 79 98 92 86 93C79 94 74 97 73 103" stroke="#DCC08E" stroke-width="4.5" stroke-linecap="round"/>
                         </svg>
                     </div>
                     <div>
                         <span class="block text-xl font-black text-paper tracking-tight" data-i18n="brand_name">دکتر میلاد شمشادی</span>
-                        <span class="block font-en text-[10px] tracking-[0.22em] uppercase text-bronze-400 mt-1">DR. MILAD SHEMSHADI, MD</span>
+                        <span class="block font-en text-[10px] tracking-[0.24em] uppercase text-bronze-300 mt-1">DR. MILAD SHEMSHADI, MD</span>
                     </div>
                 </div>
 
-                <div class="md:border-s md:border-paper/15 md:ps-6">
+                <div class="md:border-s md:border-bronze-400/25 md:ps-6">
                     <p class="text-sm text-paper/75 leading-7" data-i18n="footer_tagline">
                         متخصص و جراح گوش، حلق و بینی و سر و گردن • عضو هیئت علمی دانشگاه علوم پزشکی ایران (تمرکز ویژه بر حنجره و صدا)
                     </p>
@@ -1255,39 +1509,39 @@
                 <!-- Column 1: Contact Information -->
                 <div class="lg:col-span-4 space-y-6">
                     <div>
-                        <h3 class="text-base font-extrabold text-bronze-300" data-i18n="f_contact_title">اطلاعات تماس و مراکز درمانی</h3>
+                        <h3 class="text-base font-extrabold text-bronze-200" data-i18n="f_contact_title">اطلاعات تماس و مراکز درمانی</h3>
                         <div class="w-10 h-[2px] bg-bronze-400 mt-2"></div>
                     </div>
 
                     <div class="space-y-5 text-sm">
                         <div class="flex items-start gap-3.5">
-                            <span class="w-9 h-9 rounded-full border border-bronze-400/40 flex items-center justify-center text-bronze-300 shrink-0 mt-0.5">
+                            <span class="w-9 h-9 rounded-full border border-bronze-400/45 bg-bronze-400/10 flex items-center justify-center text-bronze-200 shrink-0 mt-0.5">
                                 <i data-lucide="map-pin" class="w-4 h-4"></i>
                             </span>
                             <div class="space-y-1.5">
-                                <span class="block font-bold text-bronze-300 text-xs" data-i18n="f_addr_lbl">آدرس مراکز ویزیت</span>
+                                <span class="block font-bold text-bronze-200 text-xs" data-i18n="f_addr_lbl">آدرس مراکز ویزیت</span>
                                 <p class="text-paper/80 leading-6 text-xs" data-i18n="f_addr_1">۱. تهران، ستارخان، خیابان نیایش، بیمارستان حضرت رسول اکرم (ص)</p>
                                 <p class="text-paper/80 leading-6 text-xs" data-i18n="f_addr_2">۲. تهران، خیابان وحید دستگردی (ظفر)، بیمارستان حضرت علی‌اصغر (ع)</p>
                             </div>
                         </div>
 
                         <div class="flex items-start gap-3.5">
-                            <span class="w-9 h-9 rounded-full border border-bronze-400/40 flex items-center justify-center text-bronze-300 shrink-0 mt-0.5">
+                            <span class="w-9 h-9 rounded-full border border-bronze-400/45 bg-bronze-400/10 flex items-center justify-center text-bronze-200 shrink-0 mt-0.5">
                                 <i data-lucide="phone" class="w-4 h-4"></i>
                             </span>
                             <div class="space-y-1">
-                                <span class="block font-bold text-bronze-300 text-xs" data-i18n="f_phone_lbl">تلفن نوبت‌دهی (رسول اکرم)</span>
-                                <a href="tel:02164354" class="font-en text-sm font-semibold text-paper hover:text-bronze-300 transition-colors inline-block" dir="ltr">021-64354</a>
-                                <span class="text-xs text-bronze-300/90 ms-2" data-i18n="top_code">(کد ۴۷۱)</span>
+                                <span class="block font-bold text-bronze-200 text-xs" data-i18n="f_phone_lbl">تلفن نوبت‌دهی (رسول اکرم)</span>
+                                <a href="tel:02164354" class="font-en text-sm font-semibold text-paper hover:text-bronze-200 transition-colors inline-block" dir="ltr">021-64354</a>
+                                <span class="text-xs text-bronze-300 ms-2" data-i18n="top_code">(کد ۴۷۱)</span>
                             </div>
                         </div>
 
                         <div class="flex items-start gap-3.5">
-                            <span class="w-9 h-9 rounded-full border border-bronze-400/40 flex items-center justify-center text-bronze-300 shrink-0 mt-0.5">
+                            <span class="w-9 h-9 rounded-full border border-bronze-400/45 bg-bronze-400/10 flex items-center justify-center text-bronze-200 shrink-0 mt-0.5">
                                 <i data-lucide="clock" class="w-4 h-4"></i>
                             </span>
                             <div class="space-y-1">
-                                <span class="block font-bold text-bronze-300 text-xs" data-i18n="f_hours_lbl">ساعات ویزیت درمانگاه</span>
+                                <span class="block font-bold text-bronze-200 text-xs" data-i18n="f_hours_lbl">ساعات ویزیت درمانگاه</span>
                                 <p class="text-paper/80 text-xs" data-i18n="f_hours_1">بیمارستان رسول اکرم (ص): شنبه‌ها ۸:۰۰ الی ۱۱:۰۰</p>
                                 <p class="text-paper/80 text-xs" data-i18n="f_hours_2">بیمارستان علی‌اصغر (ع): سه‌شنبه‌ها ۸:۰۰ الی ۱۰:۰۰</p>
                             </div>
@@ -1298,48 +1552,48 @@
                 <!-- Column 2: Social & Academic Profiles -->
                 <div class="lg:col-span-4 space-y-6">
                     <div>
-                        <h3 class="text-base font-extrabold text-bronze-300" data-i18n="f_social_title">شبکه‌های اجتماعی و علمی</h3>
+                        <h3 class="text-base font-extrabold text-bronze-200" data-i18n="f_social_title">شبکه‌های اجتماعی و علمی</h3>
                         <div class="w-10 h-[2px] bg-bronze-400 mt-2"></div>
                     </div>
                     <p class="text-xs text-paper/65 leading-6" data-i18n="f_social_desc">
                         از طریق شبکه‌های اجتماعی و پروفایل‌های علمی بین‌المللی می‌توانید با ما در ارتباط باشید.
                     </p>
 
-                    <ul class="divide-y divide-dashed divide-paper/15 text-sm">
+                    <ul class="divide-y divide-dashed divide-bronze-400/20 text-sm">
                         <li>
-                            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="py-3.5 flex items-center justify-between text-paper/80 hover:text-bronze-300 transition-colors group">
+                            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="py-3.5 flex items-center justify-between text-paper/80 hover:text-bronze-200 transition-colors group">
                                 <span class="inline-flex items-center gap-3">
-                                    <i data-lucide="instagram" class="w-4 h-4 text-bronze-400"></i>
+                                    <i data-lucide="instagram" class="w-4 h-4 text-bronze-300"></i>
                                     <span data-i18n="soc_ig">اینستاگرام</span>
                                 </span>
-                                <i data-lucide="chevron-left" class="w-4 h-4 text-paper/35 group-hover:text-bronze-300 transition-colors"></i>
+                                <i data-lucide="chevron-left" class="w-4 h-4 text-paper/35 group-hover:text-bronze-200 transition-colors"></i>
                             </a>
                         </li>
                         <li>
-                            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="py-3.5 flex items-center justify-between text-paper/80 hover:text-bronze-300 transition-colors group">
+                            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="py-3.5 flex items-center justify-between text-paper/80 hover:text-bronze-200 transition-colors group">
                                 <span class="inline-flex items-center gap-3">
-                                    <i data-lucide="linkedin" class="w-4 h-4 text-bronze-400"></i>
+                                    <i data-lucide="linkedin" class="w-4 h-4 text-bronze-300"></i>
                                     <span data-i18n="soc_li">لینکدین</span>
                                 </span>
-                                <i data-lucide="chevron-left" class="w-4 h-4 text-paper/35 group-hover:text-bronze-300 transition-colors"></i>
+                                <i data-lucide="chevron-left" class="w-4 h-4 text-paper/35 group-hover:text-bronze-200 transition-colors"></i>
                             </a>
                         </li>
                         <li>
-                            <a href="https://scholar.google.com/scholar?q=Milad+Shemshadi" target="_blank" rel="noopener noreferrer" class="py-3.5 flex items-center justify-between text-paper/80 hover:text-bronze-300 transition-colors group">
+                            <a href="https://scholar.google.com/scholar?q=Milad+Shemshadi" target="_blank" rel="noopener noreferrer" class="py-3.5 flex items-center justify-between text-paper/80 hover:text-bronze-200 transition-colors group">
                                 <span class="inline-flex items-center gap-3">
-                                    <i data-lucide="graduation-cap" class="w-4 h-4 text-bronze-400"></i>
+                                    <i data-lucide="graduation-cap" class="w-4 h-4 text-bronze-300"></i>
                                     <span class="font-en">Google Scholar</span>
                                 </span>
-                                <i data-lucide="chevron-left" class="w-4 h-4 text-paper/35 group-hover:text-bronze-300 transition-colors"></i>
+                                <i data-lucide="chevron-left" class="w-4 h-4 text-paper/35 group-hover:text-bronze-200 transition-colors"></i>
                             </a>
                         </li>
                         <li>
-                            <a href="https://www.researchgate.net/search?q=Milad%20Shemshadi" target="_blank" rel="noopener noreferrer" class="py-3.5 flex items-center justify-between text-paper/80 hover:text-bronze-300 transition-colors group">
+                            <a href="https://www.researchgate.net/search?q=Milad%20Shemshadi" target="_blank" rel="noopener noreferrer" class="py-3.5 flex items-center justify-between text-paper/80 hover:text-bronze-200 transition-colors group">
                                 <span class="inline-flex items-center gap-3">
-                                    <i data-lucide="book-open" class="w-4 h-4 text-bronze-400"></i>
+                                    <i data-lucide="book-open" class="w-4 h-4 text-bronze-300"></i>
                                     <span class="font-en">ResearchGate</span>
                                 </span>
-                                <i data-lucide="chevron-left" class="w-4 h-4 text-paper/35 group-hover:text-bronze-300 transition-colors"></i>
+                                <i data-lucide="chevron-left" class="w-4 h-4 text-paper/35 group-hover:text-bronze-200 transition-colors"></i>
                             </a>
                         </li>
                     </ul>
@@ -1349,16 +1603,16 @@
                 <div class="lg:col-span-4 space-y-5">
                     <div class="flex items-center justify-between gap-2">
                         <div>
-                            <h3 class="text-base font-extrabold text-bronze-300" data-i18n="f_map_title">نقشه مراکز درمانی</h3>
+                            <h3 class="text-base font-extrabold text-bronze-200" data-i18n="f_map_title">نقشه مراکز درمانی</h3>
                             <div class="w-10 h-[2px] bg-bronze-400 mt-2"></div>
                         </div>
                         <div class="flex items-center gap-1.5 text-[11px]">
-                            <button type="button" onclick="switchFooterMap('rasool')" id="map-btn-rasool" class="px-2.5 py-1 bg-bronze-500 text-ink font-bold transition-colors" data-i18n="map_rasool">رسول اکرم</button>
+                            <button type="button" onclick="switchFooterMap('rasool')" id="map-btn-rasool" class="px-2.5 py-1 bg-bronze-400 text-ink font-bold transition-colors" data-i18n="map_rasool">رسول اکرم</button>
                             <button type="button" onclick="switchFooterMap('aliasghar')" id="map-btn-aliasghar" class="px-2.5 py-1 dark-hairline-all text-paper/70 hover:text-paper transition-colors" data-i18n="map_aliasghar">علی‌اصغر</button>
                         </div>
                     </div>
 
-                    <div class="relative overflow-hidden dark-hairline-all bg-surgical/30 h-52">
+                    <div class="relative overflow-hidden border border-bronze-400/30 bg-surgical/30 h-52">
                         <iframe
                             id="footer-map-frame"
                             title="نقشه بیمارستان حضرت رسول اکرم تهران"
@@ -1370,11 +1624,11 @@
                     </div>
 
                     <div class="flex items-center gap-3">
-                        <a id="footer-gmaps-link" href="https://www.google.com/maps/search/?api=1&query=Hazrat+Rasool+Akram+Hospital+Tehran" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-3 bg-paper/[0.06] hover:bg-bronze-500 hover:text-ink dark-hairline-all text-xs font-semibold transition-colors">
+                        <a id="footer-gmaps-link" href="https://www.google.com/maps/search/?api=1&query=Hazrat+Rasool+Akram+Hospital+Tehran" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-3 bg-paper/[0.06] hover:bg-bronze-400 hover:text-ink border border-bronze-400/25 text-xs font-semibold transition-colors">
                             <i data-lucide="map-pinned" class="w-4 h-4"></i>
                             <span class="font-en">Google Maps</span>
                         </a>
-                        <a id="footer-waze-link" href="https://waze.com/ul?q=Hazrat%20Rasool%20Akram%20Hospital%20Tehran&navigate=yes" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-3 bg-paper/[0.06] hover:bg-bronze-500 hover:text-ink dark-hairline-all text-xs font-semibold transition-colors">
+                        <a id="footer-waze-link" href="https://waze.com/ul?q=Hazrat%20Rasool%20Akram%20Hospital%20Tehran&navigate=yes" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-3 bg-paper/[0.06] hover:bg-bronze-400 hover:text-ink border border-bronze-400/25 text-xs font-semibold transition-colors">
                             <i data-lucide="navigation" class="w-4 h-4"></i>
                             <span class="font-en">Waze</span>
                         </a>
@@ -1385,38 +1639,38 @@
         </div>
 
         <!-- Bottom Copyright & Designer Bar -->
-        <div class="bg-[#07090D] border-t border-paper/10">
-            <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-paper/60">
+        <div class="bg-[#06080B] border-t border-bronze-400/15">
+            <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-paper/65">
                 <p data-i18n="footer_rights">© کلیه حقوق این وب‌سایت برای دکتر میلاد شمشادی محفوظ می‌باشد.</p>
                 <p class="flex items-center gap-1.5">
                     <span data-i18n="footer_design_lbl">طراحی سایت:</span>
-                    <span class="text-bronze-300 font-bold" data-i18n="brand_name">دکتر میلاد شمشادی</span>
+                    <span class="text-bronze-200 font-bold" data-i18n="brand_name">دکتر میلاد شمشادی</span>
                 </p>
             </div>
         </div>
     </footer>
 
     <!-- Floating Scroll-to-Top Button -->
-    <button id="back-to-top" type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="بازگشت به بالا" class="fixed bottom-6 end-6 z-[80] w-11 h-11 rounded-full bg-bronze-500 hover:bg-bronze-400 text-ink shadow-xl flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300">
+    <button id="back-to-top" type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="بازگشت به بالا" class="fixed bottom-6 end-6 z-[80] w-11 h-11 rounded-full bg-gradient-to-br from-bronze-300 to-bronze-500 hover:from-bronze-200 hover:to-bronze-400 text-ink shadow-xl border border-bronze-200/50 flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300">
         <i data-lucide="arrow-up" class="w-5 h-5"></i>
     </button>
 
     <!-- ==================== PROTECTED VIEW-ONLY CERTIFICATE MODAL ==================== -->
     <div id="cert-modal" class="hidden fixed inset-0 z-[90] bg-ink/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-label="نمایشگر محافظت‌شده گواهینامه">
-        <div class="bg-paper text-ink w-full max-w-2xl hairline-all shadow-2xl overflow-hidden cert-protected" oncontextmenu="return false;" ondragstart="return false;">
+        <div class="bg-ivory text-ink w-full max-w-2xl border border-bronze-400/50 shadow-2xl overflow-hidden cert-protected" oncontextmenu="return false;" ondragstart="return false;">
             <!-- Modal Header -->
-            <div class="bg-ink text-paper px-6 py-4 flex items-center justify-between gap-4">
+            <div class="bg-ink text-paper px-6 py-4 flex items-center justify-between gap-4 border-b border-bronze-400/25">
                 <div class="flex items-center gap-2.5">
-                    <i data-lucide="shield-check" class="w-4 h-4 text-bronze-400"></i>
-                    <span class="font-en text-xs tracking-[0.16em] uppercase text-bronze-300 font-semibold">VERIFIED CREDENTIAL • VIEW-ONLY</span>
+                    <i data-lucide="shield-check" class="w-4 h-4 text-bronze-300"></i>
+                    <span class="font-en text-xs tracking-[0.18em] uppercase text-bronze-200 font-semibold">VERIFIED CREDENTIAL • VIEW-ONLY</span>
                 </div>
                 <button type="button" onclick="closeCertModal()" aria-label="بستن" class="p-1.5 text-paper/70 hover:text-paper transition-colors">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
 
-            <!-- Optional Sub-Tabs for Multi-Certificate Groups (EROC / ERS+IRS) -->
-            <div id="cert-subtabs" class="hidden bg-stone/70 hairline-b px-6 py-2.5 flex flex-wrap gap-2 text-xs"></div>
+            <!-- Optional Sub-Tabs for Multi-Certificate Groups -->
+            <div id="cert-subtabs" class="hidden bg-stone/70 border-b border-bronze-500/20 px-6 py-2.5 flex flex-wrap gap-2 text-xs"></div>
 
             <!-- Protected Stage -->
             <div id="cert-stage" class="p-6 sm:p-8 max-h-[75vh] overflow-y-auto relative">
@@ -1424,18 +1678,18 @@
             </div>
 
             <!-- Modal Footer -->
-            <div class="bg-stone/50 hairline-t px-6 py-3.5 flex items-center justify-between text-[11px] text-ink/60">
+            <div class="bg-stone/50 border-t border-bronze-500/20 px-6 py-3.5 flex items-center justify-between text-[11px] text-ink/60">
                 <span>این مدرک صرفاً جهت مشاهده در وب‌سایت رسمی دکتر میلاد شمشادی نمایش داده می‌شود (امکان دانلود غیرفعال است).</span>
-                <button type="button" onclick="closeCertModal()" class="font-bold text-ink hover:text-surgical px-3 py-1 hairline-all bg-paper">بستن</button>
+                <button type="button" onclick="closeCertModal()" class="font-bold text-ink hover:text-surgical px-3 py-1 border border-bronze-500/35 bg-ivory">بستن</button>
             </div>
         </div>
     </div>
 
     <!-- ==================== CLINICAL ARTICLE READER MODAL ==================== -->
     <div id="article-modal" class="hidden fixed inset-0 z-[90] bg-ink/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-label="راهنمای علمی بیمار">
-        <div class="bg-paper text-ink w-full max-w-2xl hairline-all shadow-2xl overflow-hidden">
-            <div class="bg-ink text-paper px-6 py-4 flex items-center justify-between gap-4">
-                <span id="article-modal-tag" class="font-en text-xs tracking-[0.18em] uppercase text-bronze-300 font-semibold">CLINICAL INSIGHT</span>
+        <div class="bg-ivory text-ink w-full max-w-2xl border border-bronze-400/50 shadow-2xl overflow-hidden">
+            <div class="bg-ink text-paper px-6 py-4 flex items-center justify-between gap-4 border-b border-bronze-400/25">
+                <span id="article-modal-tag" class="font-en text-xs tracking-[0.18em] uppercase text-bronze-200 font-semibold">CLINICAL INSIGHT</span>
                 <button type="button" onclick="closeArticleModal()" aria-label="بستن" class="p-1.5 text-paper/70 hover:text-paper transition-colors">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
@@ -1443,8 +1697,8 @@
             <div id="article-modal-body" class="p-6 sm:p-8 max-h-[72vh] overflow-y-auto space-y-5 leading-8 text-sm sm:text-base text-ink/85">
                 <!-- Populated by JS -->
             </div>
-            <div class="bg-stone/50 hairline-t px-6 py-4 flex items-center justify-between gap-4">
-                <a href="#appointments" onclick="closeArticleModal()" class="inline-flex items-center gap-2 bg-ink hover:bg-surgical text-paper text-xs font-bold px-5 py-2.5 transition-colors">
+            <div class="bg-stone/50 border-t border-bronze-500/20 px-6 py-4 flex items-center justify-between gap-4">
+                <a href="#appointments" onclick="closeArticleModal()" class="inline-flex items-center gap-2 btn-luxury text-paper text-xs font-bold px-5 py-2.5">
                     <span>دریافت نوبت مشاوره</span>
                     <i data-lucide="arrow-up-left" class="w-3.5 h-3.5 text-bronze-300"></i>
                 </a>
@@ -2511,17 +2765,17 @@
                 panel.innerHTML = `
                     <div class="space-y-6">
                         <div>
-                            <span class="font-en text-[11px] tracking-[0.2em] uppercase text-bronze-600 font-semibold">${data.tag}</span>
-                            <h3 class="text-2xl sm:text-3xl font-black text-ink mt-2">${data.title}</h3>
+                            <span class="font-en text-[11px] tracking-[0.22em] uppercase text-bronze-600 font-bold gold-rule">${data.tag}</span>
+                            <h3 class="text-2xl sm:text-3xl font-black text-ink mt-2.5">${data.title}</h3>
                             <p class="text-sm sm:text-base text-ink/75 leading-8 mt-4">${data.lead}</p>
                         </div>
 
-                        <div class="pt-5 hairline-t">
-                            <span class="block text-xs font-bold text-ink/55 mb-4">${t.spec_actions_lbl}</span>
+                        <div class="pt-5 border-t border-bronze-500/20">
+                            <span class="block text-xs font-bold text-bronze-600 mb-4">${t.spec_actions_lbl}</span>
                             <ul class="space-y-3.5 text-sm sm:text-[15px] text-ink/85">
                                 ${data.items.map(item => `
                                     <li class="flex items-start gap-3">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-surgical mt-2.5 shrink-0"></span>
+                                        <span class="w-1.5 h-1.5 rotate-45 bg-bronze-500 mt-2.5 shrink-0"></span>
                                         <span class="leading-7">${item}</span>
                                     </li>
                                 `).join('')}
@@ -2529,9 +2783,9 @@
                         </div>
                     </div>
 
-                    <div class="mt-8 pt-5 hairline-t flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <span class="text-xs text-surgical font-medium">${data.note}</span>
-                        <a href="#appointments" class="inline-flex items-center gap-2 text-xs font-bold bg-ink hover:bg-surgical text-paper px-5 py-3 transition-colors shrink-0 self-start sm:self-auto">
+                    <div class="mt-8 pt-5 border-t border-bronze-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <span class="text-xs text-surgical font-semibold">${data.note}</span>
+                        <a href="#appointments" class="inline-flex items-center gap-2 text-xs font-bold btn-luxury text-paper px-5 py-3 shrink-0 self-start sm:self-auto">
                             <span>${t.spec_cta_btn}</span>
                             <i data-lucide="arrow-up-left" class="w-3.5 h-3.5 text-bronze-300"></i>
                         </a>
@@ -2580,13 +2834,13 @@
                 frame.src = 'https://maps.google.com/maps?q=Ali+Asghar+Children+Hospital+Tehran&t=&z=15&ie=UTF8&iwloc=&output=embed';
                 if (gmaps) gmaps.href = 'https://www.google.com/maps/search/?api=1&query=Ali+Asghar+Children+Hospital+Tehran';
                 if (waze) waze.href = 'https://waze.com/ul?q=Ali%20Asghar%20Children%20Hospital%20Tehran&navigate=yes';
-                btnAli.className = 'px-2.5 py-1 bg-bronze-500 text-ink font-bold transition-colors';
+                btnAli.className = 'px-2.5 py-1 bg-bronze-400 text-ink font-bold transition-colors';
                 btnRasool.className = 'px-2.5 py-1 dark-hairline-all text-paper/70 hover:text-paper transition-colors';
             } else {
                 frame.src = 'https://maps.google.com/maps?q=Hazrat+Rasool+Akram+Hospital+Tehran&t=&z=15&ie=UTF8&iwloc=&output=embed';
                 if (gmaps) gmaps.href = 'https://www.google.com/maps/search/?api=1&query=Hazrat+Rasool+Akram+Hospital+Tehran';
                 if (waze) waze.href = 'https://waze.com/ul?q=Hazrat%20Rasool%20Akram%20Hospital%20Tehran&navigate=yes';
-                btnRasool.className = 'px-2.5 py-1 bg-bronze-500 text-ink font-bold transition-colors';
+                btnRasool.className = 'px-2.5 py-1 bg-bronze-400 text-ink font-bold transition-colors';
                 btnAli.className = 'px-2.5 py-1 dark-hairline-all text-paper/70 hover:text-paper transition-colors';
             }
         }
@@ -2623,7 +2877,7 @@
                     { k: 'eroc_cme', label: 'CME (42 Points)' }
                 ];
                 subtabs.innerHTML = items.map(it => `
-                    <button type="button" onclick="openCertModal('${it.k}')" class="font-en px-3 py-1.5 transition-colors ${it.k === key ? 'bg-ink text-paper font-bold' : 'bg-paper text-ink/75 hairline-all hover:bg-ink hover:text-paper'}">
+                    <button type="button" onclick="openCertModal('${it.k}')" class="font-en px-3 py-1.5 transition-colors ${it.k === key ? 'bg-ink text-paper font-bold' : 'bg-ivory text-ink/75 border border-bronze-500/30 hover:bg-ink hover:text-paper'}">
                         ${it.label}
                     </button>
                 `).join('');
@@ -2634,7 +2888,7 @@
                     { k: 'irs_2024', label: '8th IRS Tehran 2024' }
                 ];
                 subtabs.innerHTML = items.map(it => `
-                    <button type="button" onclick="openCertModal('${it.k}')" class="font-en px-3 py-1.5 transition-colors ${it.k === key ? 'bg-ink text-paper font-bold' : 'bg-paper text-ink/75 hairline-all hover:bg-ink hover:text-paper'}">
+                    <button type="button" onclick="openCertModal('${it.k}')" class="font-en px-3 py-1.5 transition-colors ${it.k === key ? 'bg-ink text-paper font-bold' : 'bg-ivory text-ink/75 border border-bronze-500/30 hover:bg-ink hover:text-paper'}">
                         ${it.label}
                     </button>
                 `).join('');
@@ -2644,7 +2898,7 @@
             }
 
             stage.innerHTML = `
-                <div class="relative border-2 border-bronze-500/40 bg-paper p-6 sm:p-8 text-center space-y-5" dir="ltr">
+                <div class="relative border-2 border-bronze-500/50 bg-ivory p-6 sm:p-8 text-center space-y-5 shadow-inner" dir="ltr">
                     <!-- Subtle Watermark -->
                     <div class="pointer-events-none select-none absolute inset-0 flex items-center justify-center opacity-[0.045] overflow-hidden">
                         <span class="font-en font-black text-4xl sm:text-5xl -rotate-12 tracking-[0.25em] uppercase text-ink">DR. MILAD SHEMSHADI • VIEW ONLY</span>
@@ -2652,7 +2906,7 @@
 
                     <!-- Optional Scanned Image if uploaded into certs/ folder -->
                     <div class="relative">
-                        <img src="${cert.img}" alt="${cert.org}" class="w-full h-auto max-h-[420px] object-contain mx-auto mb-5 hairline-all pointer-events-none" onerror="this.remove()">
+                        <img src="${cert.img}" alt="${cert.org}" class="w-full h-auto max-h-[420px] object-contain mx-auto mb-5 border border-bronze-500/25 pointer-events-none" onerror="this.remove()">
                     </div>
 
                     <div class="relative space-y-4">
@@ -2669,14 +2923,14 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 max-w-lg mx-auto">
                             ${cert.meta.map(m => `
-                                <div class="p-3 bg-stone/60 hairline-all">
+                                <div class="p-3 bg-stone/60 border border-bronze-500/20">
                                     <span class="font-en text-[10px] uppercase tracking-[0.16em] text-ink/50 block">${m.label}</span>
                                     <span class="font-en text-xs sm:text-sm font-bold text-ink mt-0.5 block">${m.value}</span>
                                 </div>
                             `).join('')}
                         </div>
 
-                        <div class="pt-5 mt-4 hairline-t">
+                        <div class="pt-5 mt-4 border-t border-bronze-500/20">
                             <span class="font-en text-[11px] text-ink/60 italic">${cert.signatory}</span>
                         </div>
                     </div>
@@ -2719,7 +2973,7 @@
             document.body.style.overflow = '';
         }
 
-        // Interactive Vocal Acoustic Wave Canvas
+        // Interactive Vocal Acoustic Wave Canvas (with Gold & Surgical Harmonics)
         function initVoiceWave() {
             const canvas = document.getElementById('voice-wave');
             if (!canvas) return;
@@ -2744,12 +2998,12 @@
             function draw() {
                 ctx.clearRect(0, 0, width, height);
                 amplitude += (amplitudeTarget - amplitude) * 0.08;
-                phase += 0.035;
+                phase += 0.032;
 
                 const waves = [
-                    { color: 'rgba(16, 45, 56, 0.78)', freq: 0.018, mult: 1, shift: 0, lw: 1.6 },
-                    { color: 'rgba(178, 137, 76, 0.55)', freq: 0.026, mult: 0.65, shift: 1.4, lw: 1.2 },
-                    { color: 'rgba(11, 14, 19, 0.2)', freq: 0.012, mult: 0.45, shift: 2.8, lw: 1 }
+                    { color: 'rgba(14, 44, 54, 0.82)', freq: 0.018, mult: 1, shift: 0, lw: 1.7 },
+                    { color: 'rgba(197, 159, 95, 0.75)', freq: 0.025, mult: 0.68, shift: 1.4, lw: 1.4 },
+                    { color: 'rgba(172, 131, 68, 0.30)', freq: 0.012, mult: 0.45, shift: 2.8, lw: 1.0 }
                 ];
 
                 waves.forEach(w => {
@@ -2768,6 +3022,19 @@
                 requestAnimationFrame(draw);
             }
             draw();
+        }
+
+        // Golden Spotlight Tracking on Dark Vault Certificate Cards
+        function initVaultSpotlights() {
+            document.querySelectorAll('.vault-card').forEach(card => {
+                card.addEventListener('mousemove', e => {
+                    const rect = card.getBoundingClientRect();
+                    const x = ((e.clientX - rect.left) / rect.width) * 100;
+                    const y = ((e.clientY - rect.top) / rect.height) * 100;
+                    card.style.setProperty('--mx', x + '%');
+                    card.style.setProperty('--my', y + '%');
+                });
+            });
         }
 
         // Main Initialization
@@ -2791,9 +3058,9 @@
                 btn.addEventListener('click', () => {
                     const filter = btn.getAttribute('data-filter');
                     document.querySelectorAll('.congress-filter').forEach(b => {
-                        b.className = 'congress-filter hairline-all bg-paper text-ink/75 hover:bg-ink hover:text-paper text-xs font-semibold px-4 py-2.5 transition-colors';
+                        b.className = 'congress-filter border border-bronze-500/35 bg-ivory text-ink/75 hover:bg-ink hover:text-paper text-xs font-semibold px-4 py-2.5 transition-colors';
                     });
-                    btn.className = 'congress-filter bg-ink text-paper text-xs font-bold px-4 py-2.5 transition-colors';
+                    btn.className = 'congress-filter bg-ink text-paper border border-ink text-xs font-bold px-4 py-2.5 transition-colors';
 
                     document.querySelectorAll('.congress-item').forEach(item => {
                         const type = item.getAttribute('data-type');
@@ -2872,19 +3139,22 @@
                 }
             }, { passive: true });
 
-            // Scroll Reveal Observer
+            // Distinct Per-Section Scroll Animation Observer
+            const animatedSelector = '.anim-rise, .anim-slide-start, .anim-slide-end, .anim-blur, .anim-curtain, .anim-3d, .anim-zoom, .anim-row';
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
+                        entry.target.classList.add('in-view');
                         observer.unobserve(entry.target);
                     }
                 });
-            }, { threshold: 0.08 });
-            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+            }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
 
-            // Initialize Vocal Acoustic Wave
+            document.querySelectorAll(animatedSelector).forEach(el => observer.observe(el));
+
+            // Initialize Vocal Acoustic Wave & Dark Vault Spotlights
             initVoiceWave();
+            initVaultSpotlights();
         });
     </script>
 </body>
